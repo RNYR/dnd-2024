@@ -23,8 +23,18 @@
 10. **Skills ("monster hunter veteran"):** Athletics +5, Intimidation +0 (Soldier); Perception +3, Survival +3 (Fighter);
     Religion +3 (Human Skillful: undead lore). Passive Perception 13.
 11. **Fighting Style: Great Weapon Fighting** (two-handed melee: damage dice of 1 or 2 count as 3).
-12. **Weapon Mastery (3 slots):** Greataxe (Cleave), Javelin (Slow: a hit cuts the target's Speed by 10 ft).
+12. **Weapon Mastery (3 slots):** Greataxe (Cleave), Javelin (Slow: a hit cuts the target's Speed by 10 ft), used with his chained javelin.
     Third slot left open on purpose: fill it after any Long Rest if he starts carrying another weapon.
+13. **Armor: Chain Mail**, AC 16 (heavy; Strength 13 needed; Disadvantage on Stealth). Plate (AC 18) is a loot goal.
+14. **Equipment** (Fighter 155 GP + Soldier 50 GP option, 205 GP spent on a monster hunter's kit):
+    - Chain Mail (75 GP), executioner's greataxe (Greataxe, 30 GP)
+    - **Chained javelin** (homebrew, needs DM approval): a single javelin riveted to 30 ft of chain.
+      Normal javelin stats (1d6 Piercing + STR, Slow mastery), range limited to 30 ft; pulling it back uses his
+      free object interaction. Javelin 5 SP + three 10-ft chains 15 GP, about 30 lb.
+    - Explorer's Pack (backpack, bedroll, rations, rope, tinderbox, 10 torches, waterskin, oil) + 10 more torches
+    - 2 flasks of Holy Water, Healer's Kit, Steel Mirror (vampire test), Crowbar
+    - Dice set (Soldier gaming set), Traveler's Clothes
+    - About 10 GP left over
 
 ## Still to decide
  equipment, then name, look and backstory.
