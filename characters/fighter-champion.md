@@ -15,7 +15,9 @@
 6. **Background: Soldier.** +2 STR, +1 CON. Origin feat **Savage Attacker**. Skills Athletics, Intimidation.
    Tool: one gaming set.
 7. **Final ability scores:** STR 17 (+3), DEX 10 (+0), CON 15 (+2), INT 13 (+1), WIS 13 (+1), CHA 6 (-2).
-8. **Human Versatile feat: Tough** (+2 HP per level). HP at level 3: **34**.
+8. **Human Versatile feat: Tough** (+2 HP per level).
+9. **Hit points (rolled):** level 1: 10 + 2 CON + 2 Tough = 14; level 2: rolled 7 -> 11; level 3: rolled 10 -> 14.
+   **Max HP at level 3: 39.**
 
 ## Still to decide
 Skills (2 Fighter + 1 Human), Fighting Style feat,
