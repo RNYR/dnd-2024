@@ -36,5 +36,10 @@
     - Dice set (Soldier gaming set), Traveler's Clothes
     - About 10 GP left over
 
+## Flavor so far
+- **Origin:** an outsider, pulled into Barovia by the Mists while hunting.
+- **His quarry:** *something nameless*: he never saw it clearly, only what it left behind. Its true nature is a
+  mystery for the DM to decide.
+
 ## Still to decide
  equipment, then name, look and backstory.
