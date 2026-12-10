@@ -7,7 +7,9 @@
 ## Decisions so far
 1. **Class: Fighter, Champion subclass** (level 3 start assumed; confirm with DM).
 2. **Fighting approach:** big two-handed weapon, heavy armor.
-3. **Main weapon: Maul**: 2d6 Bludgeoning, Heavy, Two-Handed, mastery **Topple** (hit: Con save or Prone).
+3. **Main weapon: a single-edged executioner's axe** (Greataxe stats): 1d12 Slashing, Heavy, Two-Handed,
+   mastery **Cleave** (once per turn, on a hit, make an extra attack against a second creature within 5 ft of
+   the first; no ability modifier to that damage). Changed from the Maul to fit the headsman look.
 4. **Rolled scores:** 15, 14, 13, 13, 10, 6, placed as **"Grizzled veteran"**:
    STR 15, DEX 10, CON 14, INT 13, WIS 13, CHA 6 (before background bonuses; plan +2 STR, +1 CON).
 5. **Species: Human.** Resourceful (Heroic Inspiration every Long Rest), Skillful (one extra skill),
@@ -20,6 +22,7 @@
    **Max HP at level 3: 39.**
 10. **Skills ("monster hunter veteran"):** Athletics +5, Intimidation +0 (Soldier); Perception +3, Survival +3 (Fighter);
     Religion +3 (Human Skillful: undead lore). Passive Perception 13.
+11. **Fighting Style: Great Weapon Fighting** (two-handed melee: damage dice of 1 or 2 count as 3).
 
 ## Still to decide
  Fighting Style feat,
