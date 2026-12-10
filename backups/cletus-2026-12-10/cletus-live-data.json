@@ -1,0 +1,196 @@
+{
+  "abilities": {
+    "cha": 19,
+    "con": 15,
+    "dex": 14,
+    "int": 7,
+    "str": 8,
+    "wis": 11
+  },
+  "agathys": 0,
+  "arcanum": {},
+  "asi": [],
+  "boon": null,
+  "cantrips": [
+    "eldritchBlast",
+    "prestidigitation"
+  ],
+  "client": "4ittmn2i",
+  "coins": {
+    "cp": 0,
+    "ep": 0,
+    "gp": 39,
+    "pp": 0,
+    "sp": 8
+  },
+  "conc": null,
+  "conditions": [],
+  "deathF": 0,
+  "deathS": 0,
+  "exhaustion": 0,
+  "expertise": [],
+  "feats": [
+    {
+      "id": "healer",
+      "src": "Hermit background"
+    },
+    {
+      "choice": "Bard: Vicious Mockery, Light, Healing Word",
+      "id": "magicInitiate",
+      "src": "Human (Versatile)"
+    }
+  ],
+  "hdSpent": 0,
+  "healerKit": 10,
+  "heroic": true,
+  "history": [],
+  "hp": 24,
+  "hpRolls": [
+    8,
+    5,
+    5
+  ],
+  "inventory": [
+    {
+      "id": "i01",
+      "name": "Heartwood stake",
+      "note": "Pact weapon (Trident stats), conjured each morning; walking stick",
+      "qty": 1
+    },
+    {
+      "id": "i02",
+      "name": "Wooden stake",
+      "note": "For pinning a vampire in its coffin",
+      "qty": 3
+    },
+    {
+      "id": "i03",
+      "name": "Oak-heartwood pipe",
+      "note": "Spellcasting focus",
+      "qty": 1
+    },
+    {
+      "id": "i04",
+      "name": "Pipe tamper",
+      "note": "",
+      "qty": 1
+    },
+    {
+      "id": "i05",
+      "name": "Tobacco tin",
+      "note": "Lid polished to a mirror: vampire test",
+      "qty": 1
+    },
+    {
+      "id": "i06",
+      "name": "The Hobbit",
+      "note": "Dog-eared, read a thousand times",
+      "qty": 1
+    },
+    {
+      "id": "i07",
+      "name": "Healer's Kit",
+      "note": "Uses tracked on the Play tab",
+      "qty": 1
+    },
+    {
+      "id": "i08",
+      "name": "Herbalism Kit",
+      "note": "Craft Potions of Healing, Antitoxin, kit refills",
+      "qty": 1
+    },
+    {
+      "id": "i09",
+      "name": "Holy Water (flask)",
+      "note": "2d8 Radiant to Fiends and Undead, Dex save",
+      "qty": 2
+    },
+    {
+      "id": "i10",
+      "name": "Backpack",
+      "note": "",
+      "qty": 1
+    },
+    {
+      "id": "i11",
+      "name": "Bedroll",
+      "note": "",
+      "qty": 1
+    },
+    {
+      "id": "i12",
+      "name": "Rations (days)",
+      "note": "",
+      "qty": 10
+    },
+    {
+      "id": "i13",
+      "name": "Rope, 50 ft",
+      "note": "",
+      "qty": 1
+    },
+    {
+      "id": "i14",
+      "name": "Waterskin",
+      "note": "",
+      "qty": 1
+    },
+    {
+      "id": "i15",
+      "name": "Work clothes",
+      "note": "Black denim overalls, rolled-sleeve shirt, Red Wing boots",
+      "qty": 1
+    }
+  ],
+  "invocations": [
+    {
+      "id": "pactBlade"
+    },
+    {
+      "id": "armorShadows"
+    },
+    {
+      "id": "devilsSight"
+    }
+  ],
+  "languages": [
+    "Common",
+    "Halfling",
+    "Elvish"
+  ],
+  "level": 3,
+  "mageArmor": true,
+  "name": "Cletus",
+  "prepared": [
+    "hex",
+    "armorAgathys",
+    "charmPerson",
+    "darkness"
+  ],
+  "saveProf": [
+    "wis",
+    "cha"
+  ],
+  "schema": 1,
+  "skillProf": [
+    "medicine",
+    "religion",
+    "intimidation",
+    "deception",
+    "perception"
+  ],
+  "slotsUsed": 0,
+  "temp": 0,
+  "updated": 1794438984811,
+  "uses": {
+    "arc6": 0,
+    "arc7": 0,
+    "arc8": 0,
+    "arc9": 0,
+    "beguile": 0,
+    "cunning": 0,
+    "freeHW": 0,
+    "patron": 0,
+    "steps": 0
+  }
+}
