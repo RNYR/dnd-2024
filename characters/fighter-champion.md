@@ -23,7 +23,8 @@
 10. **Skills ("monster hunter veteran"):** Athletics +5, Intimidation +0 (Soldier); Perception +3, Survival +3 (Fighter);
     Religion +3 (Human Skillful: undead lore). Passive Perception 13.
 11. **Fighting Style: Great Weapon Fighting** (two-handed melee: damage dice of 1 or 2 count as 3).
+12. **Weapon Mastery (3 slots):** Greataxe (Cleave), Javelin (Slow: a hit cuts the target's Speed by 10 ft).
+    Third slot left open on purpose: fill it after any Long Rest if he starts carrying another weapon.
 
 ## Still to decide
- Fighting Style feat,
-weapon masteries (3), equipment, then name, look and backstory.
+ equipment, then name, look and backstory.
