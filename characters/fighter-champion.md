@@ -18,7 +18,9 @@
 8. **Human Versatile feat: Tough** (+2 HP per level).
 9. **Hit points (rolled):** level 1: 10 + 2 CON + 2 Tough = 14; level 2: rolled 7 -> 11; level 3: rolled 10 -> 14.
    **Max HP at level 3: 39.**
+10. **Skills ("monster hunter veteran"):** Athletics +5, Intimidation +0 (Soldier); Perception +3, Survival +3 (Fighter);
+    Religion +3 (Human Skillful: undead lore). Passive Perception 13.
 
 ## Still to decide
-Skills (2 Fighter + 1 Human), Fighting Style feat,
+ Fighting Style feat,
 weapon masteries (3), equipment, then name, look and backstory.
