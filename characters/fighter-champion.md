@@ -12,7 +12,11 @@
    STR 15, DEX 10, CON 14, INT 13, WIS 13, CHA 6 (before background bonuses; plan +2 STR, +1 CON).
 5. **Species: Human.** Resourceful (Heroic Inspiration every Long Rest), Skillful (one extra skill),
    Versatile (an extra Origin feat). No darkvision: he'll need light in Barovia.
+6. **Background: Soldier.** +2 STR, +1 CON. Origin feat **Savage Attacker**. Skills Athletics, Intimidation.
+   Tool: one gaming set.
+7. **Final ability scores:** STR 17 (+3), DEX 10 (+0), CON 15 (+2), INT 13 (+1), WIS 13 (+1), CHA 6 (-2).
+8. **Human Versatile feat: Tough** (+2 HP per level). HP at level 3: **34**.
 
 ## Still to decide
-Background (and its ability increases and Origin feat), Human's extra feat and skill, skills, Fighting Style feat,
+Skills (2 Fighter + 1 Human), Fighting Style feat,
 weapon masteries (3), equipment, then name, look and backstory.
