@@ -48,6 +48,8 @@
 - **Personality:** a man of few words. Grunts, short answers, long silences; when he speaks, it matters.
 - **Bond:** he quietly protects the helpless, and he looks after the young hunters around him (the party). Not to
   make them like him, but to keep them alive, because in this trade life expectancy is short.
+- **Flaw:** he takes every risk himself. He won't let the young ones take the dangerous job and charges in first,
+  alone, even when he shouldn't. Protective to a fault.
 
 ## Still to decide
  equipment, then name, look and backstory.
