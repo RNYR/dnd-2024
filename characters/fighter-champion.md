@@ -40,6 +40,11 @@
 - **Origin:** an outsider, pulled into Barovia by the Mists while hunting.
 - **His quarry:** *something nameless*: he never saw it clearly, only what it left behind. Its true nature is a
   mystery for the DM to decide.
+- **Age:** late 40s.
+- **Look:** a silver fox, strikingly attractive for his age. Broad frame with a bit of a belly ("dad bod"), but
+  shoulders, arms, traps and legs are wiry and dense with muscle. Silver hair to the shoulders, swept back. Stubble,
+  with the mustache and goatee kept longer. A scar across the bridge of his nose. The chain of his javelin is coiled
+  and hooked to his belt. His gruff manner, worn in by years of the trade, cancels out the good looks.
 
 ## Still to decide
  equipment, then name, look and backstory.
