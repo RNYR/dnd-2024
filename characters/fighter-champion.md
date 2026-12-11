@@ -45,6 +45,9 @@
   shoulders, arms, traps and legs are wiry and dense with muscle. Silver hair to the shoulders, swept back. Stubble,
   with the mustache and goatee kept longer. A scar across the bridge of his nose. The chain of his javelin is coiled
   and hooked to his belt. His gruff manner, worn in by years of the trade, cancels out the good looks.
+- **Personality:** a man of few words. Grunts, short answers, long silences; when he speaks, it matters.
+- **Bond:** he quietly protects the helpless, and he looks after the young hunters around him (the party). Not to
+  make them like him, but to keep them alive, because in this trade life expectancy is short.
 
 ## Still to decide
  equipment, then name, look and backstory.
