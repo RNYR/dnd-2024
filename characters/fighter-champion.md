@@ -36,6 +36,9 @@
     - Dice set (Soldier gaming set), Traveler's Clothes
     - About 10 GP left over
 
+15. **Languages:** Common, Goblin, Orc (the tongues of what he hunted and executed).
+16. **Alignment:** Neutral Good. **XP:** milestone leveling (XP box left blank).
+
 ## Flavor so far
 - **Name: Kazimír "Kat" Vlkoš.** Kazimír: old Slavic, "destroyer of peace". Vlkoš: "wolf-man".
   Kat: Czech for "the Headsman", what the villagers call him after his executioner's axe.
