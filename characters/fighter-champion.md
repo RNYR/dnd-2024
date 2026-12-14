@@ -53,6 +53,7 @@
   and hooked to his belt. His gruff manner, worn in by years of the trade, cancels out the good looks.
 - **Eyes:** dark brown. Warm eyes in a hard face, the one place his kindness shows.
 - **Height:** about 175 cm (5'9"). Shorter than his reputation suggests; it is all shoulders and forearms.
+- **Weight:** about 92 kg (203 lb) without armor. Dense and heavy for his height, built like a stone well.
 - **Personality:** a man of few words. Grunts, short answers, long silences; when he speaks, it matters.
 - **Bond:** he quietly protects the helpless, and he looks after the young hunters around him (the party). Not to
   make them like him, but to keep them alive, because in this trade life expectancy is short.
