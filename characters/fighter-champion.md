@@ -60,12 +60,13 @@
 - **Flaw:** he takes every risk himself. He won't let the young ones take the dangerous job and charges in first,
   alone, even when he shouldn't. Protective to a fault.
 
+- **Hometown: Žalov**, a river town beyond the Mists (from *žal*, "grief"; named long before it earned it).
 - **Before the hunt:** the town headsman (mechanically still the Soldier background: headsman, town watch, militia).
 - **The night:** something nameless came through the town. It left his home in ruins, his **wife and daughter**
   dead, and his apprentice **Zoran (16)** gone without a trace. *Zoran* is old Slavic for "dawn". The town blamed the headsman's curse.
 
 ## Backstory (draft)
-For twenty years **Kazimír Vlkoš** was the headsman of a river town far beyond the Mists. Folk crossed the street
+For twenty years **Kazimír Vlkoš** was the headsman of **Žalov**, a river town far beyond the Mists whose name comes from the old word for grief. Folk crossed the street
 to avoid him and called him **Kat** to his face, as if he had no other name. Only two people never did: his wife,
 who saw past the hood, and his daughter, who thought the big axe was a woodcutter's tool. And there was **Zoran**, a
 gutter boy he took in as apprentice. His mother had named him for the dawn, and it suited him: he woke the house
