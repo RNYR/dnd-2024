@@ -55,16 +55,18 @@
 
 - **Before the hunt:** the town headsman (mechanically still the Soldier background: headsman, town watch, militia).
 - **The night:** something nameless came through the town. It left his home in ruins, his **wife and daughter**
-  dead, and his apprentice **Ondro (16)** gone without a trace. The town blamed the headsman's curse.
+  dead, and his apprentice **Zoran (16)** gone without a trace. *Zoran* is old Slavic for "dawn". The town blamed the headsman's curse.
 
 ## Backstory (draft)
 For twenty years **Kazimír Vlkoš** was the headsman of a river town far beyond the Mists. Folk crossed the street
 to avoid him and called him **Kat** to his face, as if he had no other name. Only two people never did: his wife,
-who saw past the hood, and his daughter, who thought the big axe was a woodcutter's tool. And there was **Ondro**, a
-gutter boy he took in as apprentice. The lad never stopped talking, which suited a man who never started.
+who saw past the hood, and his daughter, who thought the big axe was a woodcutter's tool. And there was **Zoran**, a
+gutter boy he took in as apprentice. His mother had named him for the dawn, and it suited him: he woke the house
+before first light, never stopped talking, and made the headsman's life feel like the start of a day instead of the
+end of one. That suited a man who never started talking at all.
 
 One autumn night something came through the town. Nobody saw it clearly. In the morning his house was splinters,
-his wife and daughter were dead, and Ondro was simply gone: no body, no blood, only cold ashes and marks on the
+his wife and daughter were dead, and Zoran was simply gone: no body, no blood, only cold ashes and marks on the
 walls nobody could name. The town needed someone to blame, and the headsman had always been half-cursed in their
 eyes. So Kazimír took his executioner's axe and a length of the scaffold chain, and he walked out the gate.
 
@@ -75,18 +77,23 @@ into a fog that came up from nowhere on an empty road. He followed it, because h
 
 The fog did not let him out. On the other side lies **Barovia**: grey skies, dead trees, people with no hope left,
 and a lord in a castle. Somewhere in this valley the nameless thing may still be hunting. And maybe, if he is
-honest with himself, which he rarely is, Ondro is here too.
+honest with himself, which he rarely is, Zoran is here too.
+
+Barovia is a land where the sun never truly rises: grey mornings, no dawn, only a lighter shade of night. Kazimír
+has lost his dawn twice now, once in a ruined house and once in the fog. Every morning in Barovia, when the light
+fails to come, he thinks of the boy. He does not say the name aloud. He is saving it for when he finds him.
 
 ### Personality
 - **Traits:** a man of few words. Grunts, short answers, long silences; when he speaks, it matters. A silver fox
   whose gruff manner cancels out the good looks.
 - **Ideal:** *Somebody has to do the ugly work.* Better a tired old man than a child.
 - **Bond:** protects the helpless, and keeps the young hunters around him alive, because the trade does not let
-  people grow old. Ondro is the reason, though he will not say it.
+  people grow old. Zoran, his lost dawn, is the reason, though he will not say it.
 - **Flaw:** takes every risk himself. Charges in first and alone, even when he should not.
 
 ### Hooks for the DM
-- **Ondro** may be in Barovia: alive and lost, a prisoner, or turned into something. Seeing him would break Kazimír.
+- **Zoran** ("dawn") may be in Barovia: alive and lost, a prisoner, or turned into a creature of the night, a dawn
+  that became darkness. Seeing him would break Kazimír. In a land without sunrise, his name alone is a quiet omen.
 - **The nameless thing:** whatever it is, its trail led here. Is it something of Barovia's own, or another
   prisoner of the Mists?
 - **The chain** on his javelin is a length of the old scaffold chain. It has held condemned men; he means for it to
