@@ -1,0 +1,1787 @@
+<title>Kazimír Companion</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: phone-first single column; fixed bottom tab bar; bottom sheets. Monochrome: ink on paper, one weight of line, no color accents. */
+:root {
+  --paper: #fafafa;
+  --panel: #ffffff;
+  --ink: #111111;
+  --muted: #6e6e6e;
+  --line: #e3e3e3;
+  --moss: #111111;
+  --moss-ink: #ffffff;
+  --ember: #111111;
+  --ember-ink: #ffffff;
+  --chip: #f0f0f0;
+  --bad: #111111;
+  --good: #111111;
+  --shade: rgba(0, 0, 0, .4);
+  --display: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --label: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0d0d0d; --panel: #151515; --ink: #ededed; --muted: #8f8f8f; --line: #2a2a2a;
+    --moss: #ededed; --moss-ink: #0d0d0d; --ember: #ededed; --ember-ink: #0d0d0d; --chip: #222222;
+    --bad: #ededed; --good: #ededed; --shade: rgba(0, 0, 0, .65); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0d0d0d; --panel: #151515; --ink: #ededed; --muted: #8f8f8f; --line: #2a2a2a;
+  --moss: #ededed; --moss-ink: #0d0d0d; --ember: #ededed; --ember-ink: #0d0d0d; --chip: #222222;
+  --bad: #ededed; --good: #ededed; --shade: rgba(0, 0, 0, .65); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--paper); }
+body {
+  color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.45; letter-spacing: -0.005em;
+  padding-left: max(14px, env(safe-area-inset-left, 0px));
+  padding-right: max(14px, env(safe-area-inset-right, 0px));
+  padding-block: 10px calc(96px + env(safe-area-inset-bottom, 0px));
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.wrap { max-width: 980px; margin: 0 auto; display: grid; gap: 12px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.brand { font-family: var(--display); font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+.brand small { font-family: var(--body); font-size: 13px; color: var(--muted); display: block; }
+.status { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; text-align: right; }
+.status i { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; }
+.status.ok i { background: var(--ink); }
+.status.warn i { background: transparent; border: 1.5px solid var(--ink); }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 12px; min-width: 0; }
+h2 { font-family: var(--label); font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+h3 { font-family: var(--label); font-size: 15px; font-weight: 600; margin: 0; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.num { font-variant-numeric: tabular-nums; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.stack { display: grid; gap: 8px; }
+.row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.spread { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cols { display: grid; gap: 12px; }
+@media (min-width: 760px) { .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
+
+.btn { border: 1px solid var(--line); background: var(--panel); border-radius: 4px; padding: 9px 12px; min-height: 42px; font-weight: 500; }
+.btn.pri { background: var(--moss); color: var(--moss-ink); border-color: var(--moss); }
+.btn.hot { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+.btn.ghost { background: transparent; }
+.btn.danger { color: var(--bad); border-color: var(--bad); background: transparent; }
+.btn.sm { min-height: 34px; padding: 5px 10px; font-size: 14px; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.full { width: 100%; }
+
+/* Vitals */
+.vit { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 8px; }
+.tile { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 8px; text-align: center; display: grid; gap: 2px; align-content: center; }
+.tile .lbl, .lbl { font-family: var(--label); font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+button.tile { font: inherit; color: inherit; cursor: pointer; }
+.tile .big { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.tile .sub { font-size: 12px; color: var(--muted); }
+.hp-tile { border-color: var(--ink); }
+.hp-tile .big { font-size: 36px; }
+.hp-bar { height: 3px; border-radius: 3px; background: var(--chip); overflow: hidden; }
+.hp-bar b { display: block; height: 100%; background: var(--moss); }
+.hp-bar b.low { background: repeating-linear-gradient(90deg, var(--ink) 0 4px, transparent 4px 7px); }
+.hp-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.banner { border-radius: 4px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; justify-content: space-between; border: 1.5px solid var(--ink); background: var(--panel); }
+.banner b { color: var(--ink); }
+.down { border-width: 2px; }
+.down b { color: var(--bad); }
+
+/* Trackers */
+.trk { display: grid; gap: 6px; }
+.trk-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.trk-row:last-child { border-bottom: 0; }
+.trk-name { min-width: 0; }
+.trk-name .small { display: block; }
+.pips { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.pip { width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--ink); background: transparent; padding: 0; }
+.pip.used { background: transparent; border-style: dashed; border-color: var(--muted); }
+.pip.full { background: var(--moss); }
+.pip.sq { border-radius: 6px; }
+.pip.dsx { border-color: var(--ink); border-radius: 2px; }
+.pip.dsx.full { background: var(--ink); }
+.pip.dsg { border-color: var(--ink); }
+.pip.dsg.full { background: var(--ink); }
+.stepper { display: flex; align-items: center; gap: 6px; }
+.stepper .btn { width: 38px; padding: 0; min-height: 34px; }
+.stepper b { min-width: 34px; text-align: center; font-variant-numeric: tabular-nums; }
+
+/* Chips */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid var(--line); background: var(--panel); border-radius: 4px; padding: 4px 10px; font-size: 14px; min-height: 32px; }
+.chip.on { background: var(--ember); color: var(--ember-ink); border-color: var(--ember); }
+.tag { display: inline-block; font-size: 11px; font-family: var(--label); letter-spacing: .05em; padding: 1px 6px; border-radius: 4px; background: var(--chip); color: var(--muted); white-space: nowrap; vertical-align: middle; }
+.tag.c { background: var(--ember); color: var(--ember-ink); }
+.tag.g { background: var(--moss); color: var(--moss-ink); }
+.xp-btn { border: 0; background: transparent; padding: 0; text-align: left; display: block; width: 100%; min-width: 0; }
+.xp-chev { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-left: 6px; vertical-align: 1px; border: 1px solid var(--line); border-radius: 4px; font-size: 14px; font-weight: 500; line-height: 1; color: var(--muted); }
+.xp-btn h3 { display: inline; }
+.xp-body { display: grid; gap: 8px; font-size: 14px; padding: 8px 0 4px; }
+.xp-body p { max-width: 68ch; }
+.xp-body .tip { border-left: 2px solid var(--ink); padding-left: 10px; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 3px 12px; font-size: 13px; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; }
+.live { background: var(--chip); border-radius: 4px; padding: 8px 10px; font-size: 14px; }
+.trk-row .xp-btn { flex: 1; }
+.trk-x { padding: 0 0 8px; border-bottom: 1px solid var(--line); }
+.bonus-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; }
+label.f.inline { grid-template-columns: auto auto; align-items: center; gap: 6px; }
+input.die.sm { width: 64px; font-size: 18px; min-height: 38px; }
+.cond-notes { display: grid; gap: 4px; font-size: 14px; }
+
+/* Attack list */
+.atk { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; padding: 8px 0; border-bottom: 1px solid var(--line); align-items: center; }
+.atk:last-child { border-bottom: 0; }
+.atk .nm { font-weight: 700; }
+.atk .meta { font-size: 13px; color: var(--muted); grid-column: 1; }
+.atk .acts { grid-row: 1 / span 2; grid-column: 2; display: flex; gap: 6px; }
+
+/* Spells */
+.spell { padding: 10px 0; border-bottom: 1px solid var(--line); display: grid; gap: 4px; }
+.spell:last-child { border-bottom: 0; }
+.spell .hd { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.spell .meta { font-size: 13px; color: var(--muted); }
+.spell .sp-sum { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.spell .xp-btn[aria-expanded="true"] .sp-sum { display: none; }
+.spell.open .desc { -webkit-line-clamp: unset; display: block; color: var(--ink); }
+.sp-name { border: 0; background: transparent; padding: 0; text-align: left; display: grid; gap: 2px; min-width: 0; flex: 1; }
+.sp-name .meta { font-size: 13px; color: var(--muted); }
+.grp { font-family: var(--label); font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding: 8px 0 2px; }
+
+/* Inventory */
+.item { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 8px 0; border-bottom: 1px solid var(--line); align-items: center; }
+.item:last-child { border-bottom: 0; }
+.item .nm { font-weight: 500; overflow-wrap: anywhere; }
+.item .note { font-size: 13px; color: var(--muted); grid-column: 1; overflow-wrap: anywhere; }
+.item .stepper { grid-row: 1; grid-column: 2; align-self: start; }
+.coins { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.coin { text-align: center; border: 1px solid var(--line); border-radius: 4px; padding: 6px 2px; display: grid; gap: 4px; }
+.coin input { width: 100%; text-align: center; border: 0; background: transparent; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; padding: 0; }
+
+/* Notes */
+.note-card { text-align: left; width: 100%; border: 1px solid var(--line); background: var(--panel); border-radius: 4px; padding: 10px 12px; display: grid; gap: 4px; }
+.note-card .body { font-size: 14px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Sheet */
+.ab-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ab { border: 1px solid var(--line); border-radius: 4px; padding: 8px 4px; text-align: center; background: var(--panel); }
+.ab .m { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.lst { display: grid; }
+.lst button { display: grid; grid-template-columns: 18px 1fr auto; gap: 8px; align-items: center; text-align: left; padding: 7px 2px; border: 0; border-bottom: 1px solid var(--line); background: transparent; min-height: 38px; }
+.lst button:last-child { border-bottom: 0; }
+.dot { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--muted); }
+.dot.p { background: var(--moss); border-color: var(--moss); }
+.dot.e { background: var(--ink); border-color: var(--ink); box-shadow: 0 0 0 2px var(--panel), 0 0 0 3px var(--ink); }
+.feat { padding: 8px 0; border-bottom: 1px solid var(--line); display: grid; gap: 2px; }
+.feat:last-child { border-bottom: 0; }
+.feat p { font-size: 14px; }
+.prose { display: grid; gap: 8px; font-size: 15px; max-width: 68ch; }
+
+/* Form */
+label.f { display: grid; gap: 4px; font-size: 14px; }
+input.in, select.in, textarea.in { width: 100%; border: 1px solid var(--line); background: var(--paper); border-radius: 4px; padding: 9px 10px; min-height: 42px; }
+textarea.in { min-height: 160px; resize: vertical; }
+input.die { width: 76px; text-align: center; font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.seg button { border: 0; background: transparent; padding: 7px 12px; min-height: 38px; }
+.seg button.on { background: var(--moss); color: var(--moss-ink); }
+.opt { display: grid; grid-template-columns: 24px 1fr; gap: 8px; align-items: start; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.opt:last-child { border-bottom: 0; }
+.opt input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--moss); }
+.opt.dis { opacity: .5; }
+.opt .small { display: block; }
+
+/* Roll result */
+.result { border: 1.5px solid var(--ink); border-radius: 4px; padding: 12px; text-align: center; display: grid; gap: 4px; }
+.result .total { font-size: 44px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.result.crit { border-width: 3px; }
+.result.fail { border-style: dashed; }
+.breakdown { font-size: 14px; color: var(--muted); }
+
+/* Tab bar */
+.tabs {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--panel); border-top: 1px solid var(--line);
+  display: grid; grid-template-columns: 1fr 1.2fr 1fr;
+  padding: 4px max(6px, env(safe-area-inset-right, 0px)) calc(4px + env(safe-area-inset-bottom, 0px)) max(6px, env(safe-area-inset-left, 0px));
+}
+.tabs button { border: 0; background: transparent; padding: 6px 2px; min-height: 52px; display: grid; justify-items: center; gap: 3px; font-family: var(--label); font-size: 11px; font-weight: 500; letter-spacing: .02em; color: var(--muted); }
+.tabs button svg { width: 22px; height: 22px; }
+.tabs button.on { color: var(--ink); font-weight: 600; }
+.tabs .roll-tab { color: var(--muted); }
+.tabs .roll-tab.on { color: var(--ink); font-weight: 600; }
+.tabs .roll-tab:not(.on) span { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+.tabs .roll-tab span { display: grid; place-items: center; width: 56px; height: 32px; border-radius: 4px; background: var(--ink); color: var(--paper); }
+.tabs .roll-tab span svg { width: 20px; height: 20px; }
+.subnav { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: var(--panel); }
+.subnav button { border: 0; background: transparent; padding: 8px 4px; min-height: 40px; font-weight: 500; color: var(--muted); }
+.subnav button + button { border-left: 1px solid var(--line); }
+.subnav button.on { background: var(--ink); color: var(--paper); font-weight: 600; }
+
+/* Bottom sheet */
+.ov { position: fixed; inset: 0; z-index: 40; background: var(--shade); display: flex; align-items: flex-end; justify-content: center; }
+.sheet {
+  background: var(--paper); width: 100%; max-width: 640px; max-height: 92%; overflow-y: auto; border-radius: 8px 8px 0 0;
+  padding: 14px max(14px, env(safe-area-inset-right, 0px)) calc(18px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px));
+  display: grid; gap: 12px; align-content: start;
+}
+.sheet .sh-hd { display: flex; justify-content: space-between; align-items: center; gap: 10px; position: sticky; top: -14px; background: var(--paper); padding: 4px 0; z-index: 1; }
+.sheet .sh-hd h3 { font-size: 19px; }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(84px + env(safe-area-inset-bottom, 0px)); z-index: 60; background: var(--ink); color: var(--paper); padding: 8px 14px; border-radius: 4px; font-size: 14px; max-width: calc(100% - 32px); }
+.empty { text-align: center; padding: 30px 10px; display: grid; gap: 8px; justify-items: center; }
+.wiz-steps { display: flex; gap: 4px; }
+.wiz-steps i { flex: 1; height: 2px; border-radius: 2px; background: var(--line); }
+.wiz-steps i.on { background: var(--ink); }
+@media (prefers-reduced-motion: no-preference) { .sheet.anim { animation: up .18s ease-out; } @keyframes up { from { transform: translateY(24px); opacity: .6; } } }
+</style>
+
+<div class="wrap" id="app">
+  <div class="topbar">
+    <div class="brand">Kazimír<small id="subtitle">Loading character…</small></div>
+    <div class="row" style="gap:10px;justify-content:flex-end;flex-wrap:nowrap"><button class="btn sm" id="undoBtn" type="button" data-act="undoLast" hidden>Undo</button><div class="status" id="status"><i></i><span>Connecting…</span></div></div>
+  </div>
+  <div id="view"><div class="card empty"><p>Loading Kazimír…</p></div></div>
+</div>
+
+<nav class="tabs" id="tabs" aria-label="Sections">
+  <button type="button" data-tab="fight" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14.5 3.5 20.5 9.5"/><path d="M4 20l9.5-9.5"/><path d="M17.5 6.5 9 15"/><path d="M6 15l3 3"/></svg>Fight</button>
+  <button type="button" class="roll-tab" id="rollTab" data-tab="roll" aria-label="Roll helper"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M12 2v20M3 7l9 5 9-5"/></svg></span>Roll</button>
+  <button type="button" data-tab="kaz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Kazimír</button>
+</nav>
+
+<div id="layer"></div>
+
+<script>
+(() => {
+'use strict';
+/* ---------------- Rules data (2024 PHB, summarized in plain words) ---------------- */
+const AB = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
+const ABN = { str: 'Strength', dex: 'Dexterity', con: 'Constitution', int: 'Intelligence', wis: 'Wisdom', cha: 'Charisma' };
+const SKILLS = [
+  ['athletics', 'Athletics', 'str'], ['acrobatics', 'Acrobatics', 'dex'], ['sleight', 'Sleight of Hand', 'dex'], ['stealth', 'Stealth', 'dex'],
+  ['arcana', 'Arcana', 'int'], ['history', 'History', 'int'], ['investigation', 'Investigation', 'int'], ['nature', 'Nature', 'int'], ['religion', 'Religion', 'int'],
+  ['animal', 'Animal Handling', 'wis'], ['insight', 'Insight', 'wis'], ['medicine', 'Medicine', 'wis'], ['perception', 'Perception', 'wis'], ['survival', 'Survival', 'wis'],
+  ['deception', 'Deception', 'cha'], ['intimidation', 'Intimidation', 'cha'], ['performance', 'Performance', 'cha'], ['persuasion', 'Persuasion', 'cha']
+];
+const SKN = Object.fromEntries(SKILLS.map(s => [s[0], s]));
+
+// Fighter progression
+const ASI_LEVELS = [4, 6, 8, 12, 14, 16];
+const swUses = L => L >= 10 ? 4 : L >= 4 ? 3 : 2;
+const surgeUses = L => L >= 17 ? 2 : L >= 2 ? 1 : 0;
+const indomUses = L => L >= 17 ? 3 : L >= 13 ? 2 : L >= 9 ? 1 : 0;
+const masteryCap = L => L >= 16 ? 6 : L >= 10 ? 5 : L >= 4 ? 4 : 3;
+const attacksPer = L => L >= 20 ? 4 : L >= 11 ? 3 : L >= 5 ? 2 : 1;
+const critMin = L => L >= 15 ? 18 : L >= 3 ? 19 : 20;
+
+// Fighter and Champion features: [level, name, short, full, tip]
+const FEATURES = [
+  [1, 'Fighting Style', 'A Fighting Style feat of your choice.', 'You gain a Fighting Style feat. Whenever you gain a Fighter level, you can replace it with a different Fighting Style feat.', 'His is Great Weapon Fighting: built for the two-handed axe.'],
+  [1, 'Second Wind', 'Bonus Action: regain 1d10 + Fighter level HP.', 'As a Bonus Action, regain Hit Points equal to 1d10 + your Fighter level. You have a limited number of uses (2, rising to 3 at level 4 and 4 at level 10). You regain one use when you finish a Short Rest and all uses on a Long Rest.', 'Use it early in a hard fight rather than waiting until he is nearly down: it heals the same either way.'],
+  [1, 'Weapon Mastery', 'Use the mastery properties of a few weapon kinds.', 'You can use the mastery property of a number of weapon kinds you are proficient with: 3 at level 1, 4 at level 4, 5 at level 10, 6 at level 16. Whenever you finish a Long Rest, you can change one of these choices.', 'Slots can stay open. Only fill one when he actually carries a weapon worth mastering.'],
+  [2, 'Action Surge', 'Take one extra action on your turn.', 'On your turn, you can take one additional action, except the Magic action. Once used, you regain it on a Short or Long Rest. From level 17 you have two uses, but only one per turn.', 'Two full Attack actions in one turn: save it for the big monster or the moment a friend is about to die.'],
+  [2, 'Tactical Mind', 'Spend a Second Wind use to add 1d10 to a failed ability check.', 'When you fail an ability check, you can expend a use of Second Wind to roll 1d10 and add it to the check, possibly turning it into a success. If the check still fails, the use is not expended.', 'The roll helper offers it on every failed check.'],
+  [3, 'Improved Critical', 'Critical Hits on a 19 or 20.', 'Your attack rolls with weapons and Unarmed Strikes score a Critical Hit on a roll of 19 or 20 on the d20.', 'Twice as many crits. A crit doubles the axe\'s damage dice.'],
+  [3, 'Remarkable Athlete', 'Advantage on Initiative and Athletics; move after a crit.', 'You have Advantage on Initiative rolls and Strength (Athletics) checks. Immediately after you score a Critical Hit, you can move up to half your Speed without provoking Opportunity Attacks.', 'The roll helper sets Advantage for these automatically.'],
+  [5, 'Extra Attack', 'Attack twice when you take the Attack action.', 'You can attack twice instead of once whenever you take the Attack action on your turn.', 'Each attack can Cleave (once per turn), so a level 5 turn can be three axe swings.'],
+  [5, 'Tactical Shift', 'Move half your Speed after Second Wind.', 'Whenever you activate Second Wind with a Bonus Action, you can move up to half your Speed without provoking Opportunity Attacks.', ''],
+  [7, 'Additional Fighting Style', 'A second Fighting Style feat.', 'You gain another Fighting Style feat of your choice.', 'Defense (+1 AC) or Thrown Weapon Fighting (+2 damage with the chained javelin) both suit him.'],
+  [9, 'Indomitable', 'Reroll a failed saving throw with a bonus.', 'If you fail a saving throw, you can reroll it with a bonus equal to your Fighter level. You must use the new roll. One use per Long Rest at level 9, two at 13, three at 17.', 'The answer to a vampire\'s charm or a terrifying ghost.'],
+  [9, 'Tactical Master', 'Swap a weapon\'s mastery for Push, Sap or Slow.', 'When you attack with a weapon whose mastery property you can use, you can replace that property with Push, Sap or Slow for that attack.', ''],
+  [10, 'Heroic Warrior', 'Gain Heroic Inspiration at the start of your turns in combat.', 'During combat, you can give yourself Heroic Inspiration whenever you start your turn without it.', 'A free reroll every round of every fight.'],
+  [11, 'Two Extra Attacks', 'Attack three times with the Attack action.', 'You can attack three times instead of once whenever you take the Attack action on your turn.', ''],
+  [13, 'Studied Attacks', 'A miss gives Advantage on your next attack against that target.', 'If you make an attack roll against a creature and miss, you have Advantage on your next attack roll against that creature before the end of your next turn.', ''],
+  [15, 'Superior Critical', 'Critical Hits on 18–20.', 'Your attack rolls with weapons and Unarmed Strikes now score a Critical Hit on a roll of 18–20 on the d20.', ''],
+  [18, 'Survivor', 'Advantage on death saves; heal while Bloodied.', 'Defy Death: you have Advantage on death saving throws, and a roll of 18–20 counts as a 20. Heroic Rally: at the start of each of your turns, if you are Bloodied (at or below half HP) and have at least 1 HP, regain 5 + your Constitution modifier HP.', ''],
+  [19, 'Epic Boon', 'An Epic Boon feat.', 'You gain an Epic Boon feat or another feat of your choice for which you qualify.', ''],
+  [20, 'Three Extra Attacks', 'Attack four times with the Attack action.', 'You can attack four times instead of once whenever you take the Attack action on your turn.', '']
+];
+
+// Weapons: [kind, name, dice count, die, type, category, props, mastery, range]
+const WEAPON_ROWS = [
+  ['club', 'Club', 1, 4, 'Bludgeoning', 'simple', 'light', 'slow', ''],
+  ['dagger', 'Dagger', 1, 4, 'Piercing', 'simple', 'finesse light thrown', 'nick', '20/60'],
+  ['greatclub', 'Greatclub', 1, 8, 'Bludgeoning', 'simple', 'two', 'push', ''],
+  ['handaxe', 'Handaxe', 1, 6, 'Slashing', 'simple', 'light thrown', 'vex', '20/60'],
+  ['javelin', 'Javelin', 1, 6, 'Piercing', 'simple', 'thrown', 'slow', '30/120'],
+  ['lightHammer', 'Light Hammer', 1, 4, 'Bludgeoning', 'simple', 'light thrown', 'nick', '20/60'],
+  ['mace', 'Mace', 1, 6, 'Bludgeoning', 'simple', '', 'sap', ''],
+  ['quarterstaff', 'Quarterstaff', 1, 6, 'Bludgeoning', 'simple', 'versatile', 'topple', ''],
+  ['sickle', 'Sickle', 1, 4, 'Slashing', 'simple', 'light', 'nick', ''],
+  ['spear', 'Spear', 1, 6, 'Piercing', 'simple', 'thrown versatile', 'sap', '20/60'],
+  ['dart', 'Dart', 1, 4, 'Piercing', 'simple', 'finesse thrown ranged', 'vex', '20/60'],
+  ['lightCrossbow', 'Light Crossbow', 1, 8, 'Piercing', 'simple', 'ranged two loading', 'slow', '80/320'],
+  ['shortbow', 'Shortbow', 1, 6, 'Piercing', 'simple', 'ranged two', 'vex', '80/320'],
+  ['sling', 'Sling', 1, 4, 'Bludgeoning', 'simple', 'ranged', 'slow', '30/120'],
+  ['battleaxe', 'Battleaxe', 1, 8, 'Slashing', 'martial', 'versatile', 'topple', ''],
+  ['flail', 'Flail', 1, 8, 'Bludgeoning', 'martial', '', 'sap', ''],
+  ['glaive', 'Glaive', 1, 10, 'Slashing', 'martial', 'heavy reach two', 'graze', ''],
+  ['greataxe', 'Greataxe', 1, 12, 'Slashing', 'martial', 'heavy two', 'cleave', ''],
+  ['greatsword', 'Greatsword', 2, 6, 'Slashing', 'martial', 'heavy two', 'graze', ''],
+  ['halberd', 'Halberd', 1, 10, 'Slashing', 'martial', 'heavy reach two', 'cleave', ''],
+  ['lance', 'Lance', 1, 10, 'Piercing', 'martial', 'heavy reach two', 'topple', ''],
+  ['longsword', 'Longsword', 1, 8, 'Slashing', 'martial', 'versatile', 'sap', ''],
+  ['maul', 'Maul', 2, 6, 'Bludgeoning', 'martial', 'heavy two', 'topple', ''],
+  ['morningstar', 'Morningstar', 1, 8, 'Piercing', 'martial', '', 'sap', ''],
+  ['pike', 'Pike', 1, 10, 'Piercing', 'martial', 'heavy reach two', 'push', ''],
+  ['rapier', 'Rapier', 1, 8, 'Piercing', 'martial', 'finesse', 'vex', ''],
+  ['scimitar', 'Scimitar', 1, 6, 'Slashing', 'martial', 'finesse light', 'nick', ''],
+  ['shortsword', 'Shortsword', 1, 6, 'Piercing', 'martial', 'finesse light', 'vex', ''],
+  ['trident', 'Trident', 1, 8, 'Piercing', 'martial', 'thrown versatile', 'topple', '20/60'],
+  ['warhammer', 'Warhammer', 1, 8, 'Bludgeoning', 'martial', 'versatile', 'push', ''],
+  ['warPick', 'War Pick', 1, 8, 'Piercing', 'martial', 'versatile', 'sap', ''],
+  ['whip', 'Whip', 1, 4, 'Slashing', 'martial', 'finesse reach', 'slow', ''],
+  ['heavyCrossbow', 'Heavy Crossbow', 1, 10, 'Piercing', 'martial', 'ranged heavy two loading', 'push', '100/400'],
+  ['longbow', 'Longbow', 1, 8, 'Piercing', 'martial', 'ranged heavy two', 'slow', '150/600'],
+  ['handCrossbow', 'Hand Crossbow', 1, 6, 'Piercing', 'martial', 'ranged light loading', 'vex', '30/120']
+];
+const WPN = {};
+WEAPON_ROWS.forEach(r => { const p = r[6].split(' ').filter(Boolean); WPN[r[0]] = { kind: r[0], n: r[1], count: r[2], die: r[3], type: r[4], cat: r[5], props: p, mastery: r[7], range: r[8], heavy: p.includes('heavy'), two: p.includes('two'), versatile: p.includes('versatile'), finesse: p.includes('finesse'), thrown: p.includes('thrown'), ranged: p.includes('ranged'), light: p.includes('light'), reach: p.includes('reach') }; });
+const MASTERY = {
+  cleave: ['Cleave', 'If you hit a creature with a melee attack roll using this weapon, you can make a melee attack roll with it against a second creature within 5 feet of the first that is also within your reach. On a hit, the second creature takes the weapon\'s damage, but don\'t add your ability modifier unless it is negative. Once per turn.'],
+  graze: ['Graze', 'If your attack roll with this weapon misses a creature, you can deal damage to it equal to the ability modifier you used for the attack roll. The damage is the weapon\'s type.'],
+  nick: ['Nick', 'When you make the extra attack of the Light property, you can make it as part of the Attack action instead of as a Bonus Action. Once per turn.'],
+  push: ['Push', 'If you hit a creature with this weapon, you can push it up to 10 feet straight away from you if it is Large or smaller.'],
+  sap: ['Sap', 'If you hit a creature with this weapon, it has Disadvantage on its next attack roll before the start of your next turn.'],
+  slow: ['Slow', 'If you hit a creature with this weapon and deal damage to it, you can reduce its Speed by 10 feet until the start of your next turn. Hitting it again doesn\'t stack.'],
+  topple: ['Topple', 'If you hit a creature with this weapon, you can force it to make a Constitution saving throw (DC 8 + the ability modifier used for the attack + your Proficiency Bonus). On a failure, it has the Prone condition.'],
+  vex: ['Vex', 'If you hit a creature with this weapon and deal damage to it, you have Advantage on your next attack roll against that creature before the end of your next turn.']
+};
+const ARMORS = {
+  none: ['No armor', 10, 'full', false, 0],
+  padded: ['Padded Armor', 11, 'full', true, 0], leather: ['Leather Armor', 11, 'full', false, 0], studded: ['Studded Leather', 12, 'full', false, 0],
+  hide: ['Hide Armor', 12, 'max2', false, 0], chainShirt: ['Chain Shirt', 13, 'max2', false, 0], scale: ['Scale Mail', 14, 'max2', true, 0],
+  breastplate: ['Breastplate', 14, 'max2', false, 0], halfPlate: ['Half Plate', 15, 'max2', true, 0],
+  ring: ['Ring Mail', 14, 'none', true, 0], chainMail: ['Chain Mail', 16, 'none', true, 13], splint: ['Splint Armor', 17, 'none', true, 15], plate: ['Plate Armor', 18, 'none', true, 15]
+};
+
+// Fighting Style feats
+const STYLES = {
+  archery: ['Archery', '+2 bonus to attack rolls you make with Ranged weapons.'],
+  blindFighting: ['Blind Fighting', 'Blindsight with a range of 10 feet: you see anything within that range that isn\'t behind Total Cover, even in darkness or when it is Invisible.'],
+  defense: ['Defense', 'While you are wearing Light, Medium or Heavy armor, you gain a +1 bonus to Armor Class.'],
+  dueling: ['Dueling', 'When you hold a Melee weapon in one hand and no other weapons, you gain a +2 bonus to damage rolls with that weapon.'],
+  gwf: ['Great Weapon Fighting', 'When you roll damage for an attack you make with a Melee weapon that you are holding with two hands, you can treat any 1 or 2 on a damage die as a 3. The weapon must have the Two-Handed or Versatile property.'],
+  interception: ['Interception', 'When a creature you can see hits another creature within 5 feet of you with an attack roll, you can take a Reaction to reduce the damage by 1d10 + your Proficiency Bonus. You must be holding a Shield or a Simple or Martial weapon.'],
+  protection: ['Protection', 'When a creature you can see attacks a target other than you that is within 5 feet of you, you can take a Reaction to impose Disadvantage on that attack and all attacks against the target until your next turn. You must be holding a Shield.'],
+  thrown: ['Thrown Weapon Fighting', 'When you hit with a ranged attack roll using a weapon that has the Thrown property, you gain a +2 bonus to the damage roll. You can draw a Thrown weapon as part of the attack.'],
+  twf: ['Two-Weapon Fighting', 'When you make an extra attack as a result of using a weapon that has the Light property, you can add your ability modifier to the damage of that attack.'],
+  unarmed: ['Unarmed Fighting', 'Your Unarmed Strikes deal 1d6 + Strength Bludgeoning damage (1d8 if you hold no weapons or Shield), and a creature you grapple takes 1d4 Bludgeoning damage at the start of each of your turns.']
+};
+
+const ORIGIN_FEATS = {
+  alert: ['Alert', 'Add your Proficiency Bonus to Initiative; swap Initiative with a willing ally.'],
+  crafter: ['Crafter', 'Proficiency with three Artisan\'s Tools; a discount on nonmagical items; craft faster.'],
+  healer: ['Healer', 'Battle Medic with a Healer\'s Kit; reroll 1s on healing dice.'],
+  lucky: ['Lucky', 'Luck Points equal to your Proficiency Bonus per Long Rest: gain Advantage or impose Disadvantage.'],
+  magicInitiate: ['Magic Initiate', 'Two cantrips and one level 1 spell from one class list.'],
+  musician: ['Musician', 'After a rest, play a song: up to PB allies gain Heroic Inspiration.'],
+  savageAttacker: ['Savage Attacker', 'Once per turn when you hit with a weapon, roll its damage dice twice and use either roll.'],
+  skilled: ['Skilled', 'Proficiency in any combination of three skills or tools.'],
+  tavernBrawler: ['Tavern Brawler', 'Better Unarmed Strikes, reroll 1s on them, improvised weapon proficiency, shove on hit.'],
+  tough: ['Tough', 'Your Hit Point maximum increases by 2 per character level.']
+};
+// [id, name, abilities, prerequisite, summary]
+const GENERAL_FEATS = [
+  ['actor', 'Actor', ['cha'], 'Cha 13+', 'Advantage on Deception and Performance checks to pass as someone else; mimic voices.'],
+  ['athlete', 'Athlete', ['str', 'dex'], 'Str or Dex 13+', 'Climb speed, stand up with 5 ft of movement, longer jumps.'],
+  ['charger', 'Charger', ['str', 'dex'], 'Str or Dex 13+', 'Dash further; after moving 10 ft straight, +1d8 damage or a 10-ft push.'],
+  ['chef', 'Chef', ['con', 'wis'], 'None', 'Cook\'s Utensils; snacks and meals that heal or give temp HP.'],
+  ['crossbowExpert', 'Crossbow Expert', ['dex'], 'Dex 13+', 'Ignore Loading, fire in melee without Disadvantage.'],
+  ['crusher', 'Crusher', ['str', 'con'], 'Str or Con 13+', 'Bludgeoning hits push 5 ft; crits grant Advantage to allies.'],
+  ['defensiveDuelist', 'Defensive Duelist', ['dex'], 'Dex 13+', 'Reaction: add PB to AC against a melee attack while holding a Finesse weapon.'],
+  ['dualWielder', 'Dual Wielder', ['str', 'dex'], 'Str or Dex 13+', 'Extra Bonus Action attack with a second weapon; draw two at once.'],
+  ['durable', 'Durable', ['con'], 'None', 'Advantage on death saves; Bonus Action to spend a Hit Die and heal.'],
+  ['elementalAdept', 'Elemental Adept', ['int', 'wis', 'cha'], 'Spellcasting', 'Your spells ignore resistance to one damage type.'],
+  ['feyTouched', 'Fey Touched', ['int', 'wis', 'cha'], 'None', 'Misty Step plus one level 1 Divination or Enchantment spell, each free once per Long Rest.'],
+  ['grappler', 'Grappler', ['str', 'dex'], 'Str or Dex 13+', 'Punch and grab in one action; Advantage against creatures you grapple.'],
+  ['greatWeaponMaster', 'Great Weapon Master', ['str'], 'Str 13+', 'When you hit with a Heavy weapon as part of the Attack action, add your Proficiency Bonus to the damage. After a Critical Hit or dropping a creature to 0 HP with a melee weapon, make one more attack with it as a Bonus Action.'],
+  ['heavilyArmored', 'Heavily Armored', ['str', 'con'], 'Medium armor training', 'Heavy armor training.'],
+  ['heavyArmorMaster', 'Heavy Armor Master', ['str', 'con'], 'Heavy armor training', 'While in heavy armor, reduce Bludgeoning, Piercing and Slashing damage you take by your Proficiency Bonus.'],
+  ['inspiringLeader', 'Inspiring Leader', ['wis', 'cha'], 'Wis or Cha 13+', 'After a rest, give up to six allies temp HP equal to level + modifier.'],
+  ['keenMind', 'Keen Mind', ['int'], 'Int 13+', 'Expertise in one Int skill; Study action as a Bonus Action.'],
+  ['lightlyArmored', 'Lightly Armored', ['str', 'dex'], 'None', 'Light armor and shield training.'],
+  ['mageSlayer', 'Mage Slayer', ['str', 'dex'], 'None', 'Your hits break concentration more often; once per Long Rest pass a failed mental save.'],
+  ['martialWeaponTraining', 'Martial Weapon Training', ['str', 'dex'], 'None', 'Proficiency with Martial weapons.'],
+  ['mediumArmorMaster', 'Medium Armor Master', ['str', 'dex'], 'Medium armor training', 'Medium armor allows +3 Dex to AC.'],
+  ['moderatelyArmored', 'Moderately Armored', ['str', 'dex'], 'Light armor training', 'Medium armor and shield training.'],
+  ['mountedCombatant', 'Mounted Combatant', ['str', 'dex', 'wis'], 'None', 'Advantage against unmounted foes; protect your mount.'],
+  ['observant', 'Observant', ['int', 'wis'], 'Int or Wis 13+', 'Expertise in Insight, Investigation or Perception; Search as a Bonus Action.'],
+  ['piercer', 'Piercer', ['str', 'dex'], 'None', 'Reroll one Piercing damage die per turn; crits add one more die.'],
+  ['poisoner', 'Poisoner', ['dex', 'int'], 'None', 'Your poison damage ignores resistance; brew potent poisons.'],
+  ['polearmMaster', 'Polearm Master', ['str', 'dex'], 'Str or Dex 13+', 'Bonus Action butt-end attack; reaction attack when enemies enter reach.'],
+  ['resilient', 'Resilient', 'any', 'None', '+1 to one ability and proficiency in that ability\'s saving throws.'],
+  ['ritualCaster', 'Ritual Caster', ['int', 'wis', 'cha'], 'Int, Wis or Cha 13+', 'Learn ritual spells; cast one ritual quickly once per Long Rest.'],
+  ['sentinel', 'Sentinel', ['str', 'dex'], 'Str or Dex 13+', 'Opportunity attacks stop movement; punish attacks on your allies.'],
+  ['shadowTouched', 'Shadow Touched', ['int', 'wis', 'cha'], 'None', 'Invisibility plus one level 1 Illusion or Necromancy spell, each free once per Long Rest.'],
+  ['sharpshooter', 'Sharpshooter', ['dex'], 'Dex 13+', 'Ranged attacks ignore cover and long-range Disadvantage.'],
+  ['shieldMaster', 'Shield Master', ['str'], 'Shield training', 'Shove with your shield; take no damage on a successful Dex save.'],
+  ['skillExpert', 'Skill Expert', 'any', 'None', '+1 to one ability, one skill proficiency, and Expertise in one skill.'],
+  ['skulker', 'Skulker', ['dex'], 'Dex 13+', 'Blindsight 10 ft; hide better; missing doesn\'t reveal you.'],
+  ['slasher', 'Slasher', ['str', 'dex'], 'None', 'Slashing hits reduce speed by 10 ft; crits impose Disadvantage on the target\'s attacks.'],
+  ['speedy', 'Speedy', ['dex', 'con'], 'Dex or Con 13+', '+10 ft speed; Dash ignores difficult terrain; opportunity attacks against you have Disadvantage.'],
+  ['spellSniper', 'Spell Sniper', ['int', 'wis', 'cha'], 'Spellcasting', 'Spell attack range +60 ft, ignore cover.'],
+  ['telekinetic', 'Telekinetic', ['int', 'wis', 'cha'], 'None', 'Invisible Mage Hand; Bonus Action shove 5 ft.'],
+  ['telepathic', 'Telepathic', ['int', 'wis', 'cha'], 'None', 'Telepathy 60 ft; Detect Thoughts free once per Long Rest.'],
+  ['warCaster', 'War Caster', ['int', 'wis', 'cha'], 'Spellcasting', 'Advantage on Concentration saves; cast a spell as an opportunity attack.'],
+  ['weaponMaster', 'Weapon Master', ['str', 'dex'], 'None', 'Use the mastery property of one more weapon kind.']
+];
+const GF = Object.fromEntries(GENERAL_FEATS.map(f => [f[0], { id: f[0], n: f[1], ab: f[2], pre: f[3], s: f[4] }]));
+const SKILL_FEATS = { observant: ['insight', 'investigation', 'perception'], keenMind: ['arcana', 'history', 'investigation', 'nature', 'religion'] };
+const BOONS = {
+  combatProwess: ['Boon of Combat Prowess', 'Once per turn, turn a missed attack into a hit.'],
+  dimensionalTravel: ['Boon of Dimensional Travel', 'After an Attack or Magic action, teleport up to 30 ft.'],
+  energyResistance: ['Boon of Energy Resistance', 'Resistance to two damage types; redirect that damage.'],
+  fate: ['Boon of Fate', 'Add or subtract 2d4 from a d20 test you can see.'],
+  fortitude: ['Boon of Fortitude', '+40 Hit Point maximum; heal extra when healed.'],
+  irresistibleOffense: ['Boon of Irresistible Offense', 'Your attacks ignore Bludgeoning, Piercing and Slashing resistance.'],
+  recovery: ['Boon of Recovery', 'Once per Long Rest drop to 1 HP instead of 0; a pool of d10s to heal.'],
+  skill: ['Boon of Skill', 'Proficiency in all skills and Expertise in one.'],
+  speed: ['Boon of Speed', '+30 ft speed; Disengage as a Bonus Action.'],
+  spellRecall: ['Boon of Spell Recall', 'Cast a level 1-4 spell without a slot once per Long Rest (needs spellcasting).'],
+  nightSpirit: ['Boon of the Night Spirit', 'Become Invisible in dim light or darkness; resistance there.'],
+  truesight: ['Boon of Truesight', 'Truesight 60 ft.']
+};
+const CONDITIONS = [
+  ['blinded', 'Blinded', 'Can\'t see, and automatically fails any check that needs sight. Attack rolls against him have Advantage, and his attack rolls have Disadvantage.'],
+  ['charmed', 'Charmed', 'He can\'t attack the charmer or target it with harmful effects. The charmer has Advantage on ability checks to interact socially with him.'],
+  ['deafened', 'Deafened', 'Can\'t hear, and automatically fails any check that needs hearing.'],
+  ['frightened', 'Frightened', 'Disadvantage on ability checks and attack rolls while the source of fear is in sight, and he can\'t willingly move closer to it.'],
+  ['grappled', 'Grappled', 'Speed 0. Disadvantage on attacks against anyone other than the grappler. To escape, use an action for a Strength (Athletics) or Dexterity (Acrobatics) check against the escape DC.'],
+  ['incapacitated', 'Incapacitated', 'No actions, Bonus Actions or Reactions, and he can\'t speak.'],
+  ['invisible', 'Invisible', 'He can\'t be seen without magic. Attack rolls against him have Disadvantage and his attack rolls have Advantage, unless the other creature can see him. Advantage on Initiative.'],
+  ['paralyzed', 'Paralyzed', 'Incapacitated and Speed 0. Automatically fails Strength and Dexterity saves. Attacks against him have Advantage, and any hit from within 5 feet is a Critical Hit.'],
+  ['petrified', 'Petrified', 'Turned to stone: Incapacitated, Speed 0, fails Strength and Dexterity saves, attacks against him have Advantage, and he resists all damage.'],
+  ['poisoned', 'Poisoned', 'Disadvantage on attack rolls and ability checks.'],
+  ['prone', 'Prone', 'He can only crawl, or spend half his movement to stand up. His attack rolls have Disadvantage. Attacks against him have Advantage from within 5 feet and Disadvantage from farther away.'],
+  ['restrained', 'Restrained', 'Speed 0. Attack rolls against him have Advantage, his attack rolls have Disadvantage, and he has Disadvantage on Dexterity saves.'],
+  ['stunned', 'Stunned', 'Incapacitated. Automatically fails Strength and Dexterity saves, and attack rolls against him have Advantage.'],
+  ['unconscious', 'Unconscious', 'Incapacitated and Prone; drops what he holds. Automatically fails Strength and Dexterity saves, attacks against him have Advantage, and any hit from within 5 feet is a Critical Hit.']
+];
+const COND = Object.fromEntries(CONDITIONS.map(c => [c[0], c]));
+
+/* What he can do on a turn: [id, name, cost, short, full, rollKey] */
+const ACTION_CARDS = [
+  ['attack', 'Attack', 'Action', 'Make one weapon attack (more from level 5).', 'Make an attack with a weapon or an Unarmed Strike. From level 5 (Extra Attack) he makes two attacks with one Attack action, three at 11 and four at 20. He can move between the attacks.', 'atk:axe'],
+  ['cleave', 'Cleave (Greataxe mastery)', 'Part of an attack', 'After an axe hit, swing at a second enemy next to the first.', MASTERY.cleave[1] + ' In practice: when the executioner\'s axe hits, he can immediately attack another enemy within 5 feet of the first. That second hit does the axe\'s dice but not his Strength bonus.', 'cleave:axe'],
+  ['chainThrow', 'Chained javelin: throw', 'Part of an attack', 'Throw the javelin up to 30 feet on its chain.', 'An attack with the chained javelin: a ranged attack up to 30 feet using Strength, 1d6 + Strength Piercing. A hit can Slow the target (its Speed drops by 10 feet until his next turn). The chain stays in his hand.', 'atk:jav'],
+  ['chainBack', 'Chained javelin: pull back', 'Object interaction', 'Haul the javelin back into his hand.', 'DM ruling: after a throw he can pull the chain to bring the javelin back, like a javelin tied to hemp rope, and throw it again with a later attack. The app assumes this uses his one free object interaction per turn; confirm with your DM.', ''],
+  ['chainPull', 'Chained javelin: pull an enemy', 'DM\'s call', 'Drag a hooked enemy closer for the axe.', 'DM ruling: instead of pulling the javelin back, he can pull on an enemy it hit to drag them closer for an attack. Your DM decides what it takes, often a Strength (Athletics) check against the target. The chain can\'t easily be broken. Remarkable Athlete gives him Advantage on Athletics.', 'skill-athletics'],
+  ['surge', 'Action Surge', 'Free (own turn)', 'Take one extra action this turn.', 'On his turn he can take one additional action (not the Magic action), for example a second Attack action. Regained on a Short or Long Rest.', ''],
+  ['secondWind', 'Second Wind', 'Bonus Action', 'Heal 1d10 + Fighter level.', 'As a Bonus Action, regain 1d10 + his Fighter level in Hit Points. From level 5 he can also move up to half his Speed without provoking Opportunity Attacks.', 'secondWind'],
+  ['grapple', 'Grapple', 'Part of an attack', 'Grab an enemy: it saves or is Grappled.', 'Instead of one attack, he grabs a creature within reach no more than one size larger. It makes a Strength or Dexterity saving throw (its choice) against DC 8 + his Strength modifier + Proficiency Bonus. On a failure it has the Grappled condition (Speed 0). He needs a free hand.', ''],
+  ['shove', 'Shove', 'Part of an attack', 'Push an enemy 5 feet or knock it Prone.', 'Instead of one attack, he shoves a creature within reach no more than one size larger. It makes a Strength or Dexterity saving throw against DC 8 + his Strength modifier + Proficiency Bonus. On a failure he pushes it 5 feet away or knocks it Prone.', ''],
+  ['holyWater', 'Throw Holy Water', 'Part of an attack', 'Splash undead or fiends: 2d8 Radiant.', 'In place of one attack, he throws a flask at a creature within 20 feet. It makes a Dexterity saving throw (DC 8 + his Dexterity modifier + Proficiency Bonus). A Fiend or Undead that fails takes 2d8 Radiant damage.', 'dmg:holy'],
+  ['dash', 'Dash', 'Action', 'Move up to his Speed again.', 'For the rest of the turn he gains extra movement equal to his Speed.', ''],
+  ['disengage', 'Disengage', 'Action', 'Move without provoking Opportunity Attacks.', 'His movement doesn\'t provoke Opportunity Attacks for the rest of the turn.', ''],
+  ['dodge', 'Dodge', 'Action', 'Attacks against him have Disadvantage.', 'Until the start of his next turn, attack rolls against him have Disadvantage (if he can see the attacker) and he has Advantage on Dexterity saves. Lost if he is Incapacitated or his Speed is 0.', ''],
+  ['help', 'Help', 'Action', 'Give an ally Advantage.', 'Help an ally with an ability check, or distract an enemy within 5 feet so an ally\'s next attack against it has Advantage.', ''],
+  ['hide', 'Hide', 'Action', 'Try to hide (Dexterity Stealth, DC 15).', 'Make a Dexterity (Stealth) check, DC 15, while heavily obscured or behind cover. His Chain Mail gives Disadvantage on Stealth.', 'skill-stealth'],
+  ['ready', 'Ready', 'Action', 'Prepare an action for a trigger.', 'Choose a trigger and an action to take with his Reaction when it happens, for example "attack the first thing that comes through that door".', ''],
+  ['search', 'Search / Study / Influence / Utilize', 'Action', 'Look, think, talk or use an object.', 'Search uses Wisdom (Perception or others), Study uses Intelligence (Religion for undead lore), Influence uses Charisma, Utilize is for using an object. Tactical Mind can rescue a failed check.', 'skill-perception'],
+  ['opportunity', 'Opportunity Attack', 'Reaction', 'Strike an enemy leaving his reach.', 'When a creature he can see leaves his reach, he can use his Reaction to make one melee attack against it.', 'atk:axe'],
+  ['tacticalMind', 'Tactical Mind', 'When a check fails', 'Spend Second Wind for +1d10 on a failed check.', FEATURES[4][3], '']
+];
+
+/* Hunter's lore for the ledger. cos: Curse of Strahd-specific (shown only on request). */
+const LORE = {
+  wolf: ['Wolf', 'Pack hunters that circle and drag their prey down. Fight with your back to a wall or a fire, and kill the leader first: the rest often scatter.', ''],
+  direWolf: ['Dire Wolf', 'A wolf the size of a pony. Same pack tactics, far harder bite. They knock men off their feet.', ''],
+  werewolf: ['Werewolf', 'A man by day, a beast by night. Old hunters swear by silver, and a bite can pass the curse on. Ask your DM how the curse works at your table.', 'In Barovia, werewolf packs roam the Svalich Woods and have their own den.'],
+  zombie: ['Zombie', 'Slow, stubborn dead that keep getting back up. Radiant damage or a clean Critical Hit puts them down for good; anything else, expect them to stand again.', ''],
+  strahdZombie: ['Strahd Zombie', 'The castle\'s dead: cut off a limb and it keeps fighting on its own.', 'Found in Castle Ravenloft.'],
+  skeleton: ['Skeleton', 'Bones held together by old magic. Blunt blows shatter them best; arrows and blades rattle through.', ''],
+  ghoul: ['Ghoul', 'Corpse-eaters whose claws can paralyze the living. Never fight one alone: a paralyzed man is a dead man.', ''],
+  ghast: ['Ghast', 'A ghoul\'s elder, wrapped in a stench that turns stomachs.', ''],
+  wight: ['Wight', 'An undead warrior with a cold mind. It drains life with a touch and can raise the dead it kills. It hates sunlight.', ''],
+  shadow: ['Shadow', 'A living darkness that saps strength. It hides in the dark and flees bright light. Torches are weapons here.', ''],
+  specter: ['Specter', 'A bitter spirit that drifts through walls and drains life. It hates sunlight.', ''],
+  wraith: ['Wraith', 'A spirit of pure malice that drains life and turns its victims into specters. It hates sunlight.', ''],
+  ghost: ['Ghost', 'A soul bound by unfinished business. It can pass through walls and possess the living. Laying it to rest usually means finishing what it could not.', ''],
+  vampireSpawn: ['Vampire Spawn', 'A vampire\'s thrall. Classic lore holds for them too: sunlight and running water hurt them, they need an invitation to enter a home, they cast no reflection, and holy water burns. They heal unless burned by radiance.', 'Strahd keeps spawn in and around his castle.'],
+  vampire: ['Vampire', 'The worst of them. Charms with a look, commands bats, rats and wolves, turns to mist. Weak to sunlight, running water and holy water; must be invited in; no reflection. A wooden stake through the heart while it rests in its coffin pins it.', 'Strahd von Zarovich is the lord of Barovia.'],
+  batSwarm: ['Swarm of Bats', 'Hundreds of bats as one: hard to hit with a single swing, easy to lose in the dark.', ''],
+  ratSwarm: ['Swarm of Rats', 'A tide of teeth. Fire and area attacks work better than an axe.', ''],
+  blight: ['Blight', 'Plant creatures that move like men: twig, needle and vine. Fire works wonders on them.', 'Blights in Barovia grow from an evil tree on Yester Hill.'],
+  hag: ['Hag', 'Ancient, cruel and clever. They trade in bargains and stolen children. Never accept a gift from one.', 'A coven of hags runs a windmill on the road to Vallaki.'],
+  scarecrow: ['Scarecrow', 'A stuffed figure animated by an evil spirit; its gaze freezes men in fear. Fire takes it.', 'Scarecrows guard the lands of a witch near Lake Baratok.'],
+  revenant: ['Revenant', 'A corpse driven by vengeance against one specific person. It cannot rest until its quarry dies.', ''],
+  wereraven: ['Wereraven', 'A shapechanger that turns into a raven.', 'In Barovia, wereravens are a secret society that watches Strahd, and may be allies.']
+};
+
+const GLOSS = [
+  ['d20 tests', 'Ability checks, saving throws and attack rolls are all d20 tests: roll a d20, add the modifiers the app shows, and meet or beat the target number. That target is a DC for checks and saves, or the target\'s Armor Class for attacks.'],
+  ['Proficiency Bonus', '+2 at levels 1-4, rising to +6 by level 17. He adds it to anything he is trained in: his weapons, proficient saves and skills.'],
+  ['Advantage and Disadvantage', 'Advantage: roll two d20 and keep the higher. Disadvantage: keep the lower. They don\'t stack, and if you have both they cancel out. The roll helper takes both dice and picks the right one.'],
+  ['Armor Class (AC)', 'How hard he is to hit. An attacker must roll equal to or higher than his AC to hit.'],
+  ['Saving throws', 'A save is how he resists something done to him, like a spell, a poison or a trap. The DM tells you which ability and the DC.'],
+  ['Your turn', 'Each turn he can move up to his Speed and take one action, such as Attack. He gets a Bonus Action only when something gives him one, like Second Wind. He can also talk a little and interact with one object for free.'],
+  ['Reactions and opportunity attacks', 'One Reaction per round, used on anyone\'s turn when its trigger happens. The usual one: when an enemy he can see leaves his reach, he can make one melee attack against it.'],
+  ['Critical hits', 'A natural 20 always hits and is a Critical Hit: roll all the damage dice twice (not the modifiers). For Kazimír a 19 also crits (18 from level 15). A natural 1 always misses.'],
+  ['Weapon Mastery', 'Each weapon kind has a mastery property, like the greataxe\'s Cleave. He can only use the properties of the weapon kinds he has chosen to master.'],
+  ['Temporary Hit Points', 'A buffer that absorbs damage before real HP. They don\'t stack (he keeps the higher amount), healing doesn\'t restore them, and they vanish on a Long Rest.'],
+  ['Dropping to 0 HP', 'He falls Unconscious and makes a death save at the start of each turn: 10 or higher is a success, 1 counts as two failures, 20 brings him back with 1 HP. Three successes make him stable, three failures and he dies. Damage at 0 HP is a failure (two on a critical hit). Any healing wakes him.'],
+  ['Short and Long Rests', 'A Short Rest is about an hour: spend Hit Dice to heal, regain one Second Wind use and Action Surge. A Long Rest is 8 hours: everything comes back, including Hit Dice and Heroic Inspiration, and Exhaustion drops by one.'],
+  ['Heroic Inspiration', 'A one-time reroll: spend it to reroll any die and use the new result. Kazimír gets it back every Long Rest.'],
+  ['Heavy armor and Stealth', 'Chain Mail gives him Disadvantage on Dexterity (Stealth) checks. He is a lot of things; quiet is not one of them.']
+];
+
+const STORY = {
+  name: 'Kazimír "Kat" Vlkoš',
+  nameNote: 'Kazimír: old Slavic, "destroyer of peace". Vlkoš: "wolf-man". Kat: Czech for "the Headsman".',
+  backstory: [
+    'For twenty years Kazimír Vlkoš was the headsman of Žalov, a river town far beyond the Mists whose name comes from the old word for grief. Folk crossed the street to avoid him and called him Kat to his face, as if he had no other name. Only two people never did: his wife, who saw past the hood, and his daughter, who thought the big axe was a woodcutter\'s tool.',
+    'And there was Zoran, a gutter boy he took in as apprentice. His mother had named him for the dawn, and it suited him: he woke the house before first light, never stopped talking, and made the headsman\'s life feel like the start of a day instead of the end of one. That suited a man who never started talking at all.',
+    'One autumn night something came through the town. Nobody saw it clearly. By morning his house was splinters, his wife and daughter were dead, and Zoran was simply gone: no body, no blood, only cold ash and marks on the walls nobody could name. The town needed someone to blame, and the headsman had always been half-cursed in their eyes. So Kazimír took his executioner\'s axe and a length of the scaffold chain, and walked out the gate.',
+    'Six years on the road taught him the trade: what silver does, what fire does, what holy water does, and that most things that hunt at night can be killed if you are patient and do not flinch. He never found the thing. He found its trail, again and again: villages emptied in one night, the same cold ash, the same marks. The last trail led into a fog that rose from nowhere on an empty road. He followed it, because he always does.',
+    'The fog did not let him out. On the other side lies Barovia: grey skies, dead trees, people with no hope left, and a lord in a castle. Somewhere in this valley the nameless thing may still be hunting. And maybe, if he is honest with himself, which he rarely is, Zoran is here too.',
+    'Barovia is a land where the sun never truly rises: grey mornings, no dawn, only a lighter shade of night. Kazimír has lost his dawn twice now, once in a ruined house and once in the fog. Every morning in Barovia, when the light fails to come, he thinks of the boy. He does not say the name aloud. He is saving it for when he finds him.'
+  ],
+  appearance: 'Late 40s, about 175 cm and 92 kg. A silver fox, strikingly attractive for his age: a broad frame with a bit of a belly, but shoulders, arms, traps and legs wiry and dense with muscle. Shoulder-length silver hair swept back; stubble, with the mustache and goatee kept longer. Dark brown eyes, warm in a hard face, the one place his kindness shows. A scar across the bridge of his nose. The javelin\'s chain is coiled and hooked to his belt.',
+  traits: [
+    ['Personality', 'A man of few words. Grunts, short answers, long silences; when he speaks, it matters. His gruff manner cancels out the good looks.'],
+    ['Ideal', 'Somebody has to do the ugly work. Better a tired old man than a child.'],
+    ['Bond', 'He protects the helpless and keeps the young hunters around him alive, because the trade does not let people grow old. Zoran, his lost dawn, is the reason, though he will not say it.'],
+    ['Flaw', 'He takes every risk himself. He won\'t let the young ones take the dangerous job and charges in first, alone, even when he shouldn\'t.']
+  ],
+  trinket: 'A knotted cord, one knot for every monster he has killed. It is getting long. (The Ledger keeps count.)',
+  hooks: [
+    ['Zoran', 'His name means "dawn". He may be in Barovia: alive and lost, a prisoner, or turned into a creature of the night, a dawn that became darkness. He would be about 22 now.'],
+    ['The nameless thing', 'The same cold ash and unnamed marks follow it. Its trail led into Barovia. Is it something of Barovia\'s own, or another prisoner of the Mists?'],
+    ['The scaffold chain', 'The chain on his javelin came from Žalov\'s scaffold. It has held condemned men; he means for it to hold monsters.'],
+    ['The cord', 'One day it may gain a knot he does not remember tying.']
+  ],
+  lines: ['"Hm."', '"Behind me." (to the youngest in the party, before every bad door)', '"It bleeds. Then it dies."', '"Get some sleep. I\'ll watch." (he always takes the watch)']
+};
+
+const ITEM_X = {
+  i01: 'His executioner\'s axe from Žalov\'s scaffold, single-edged and heavy. Greataxe: 1d12 Slashing, Heavy, Two-Handed. Mastery: Cleave.',
+  i02: 'A javelin on 30 feet of Žalov\'s scaffold chain (approved by the DM). A javelin with a 30-foot range: after a throw he can pull it back, or pull on an enemy it hit to drag them closer. The chain can\'t easily be broken.',
+  i03: 'Heavy armor, AC 16. Needs Strength 13. Disadvantage on Dexterity (Stealth) checks.',
+  i06: 'A flask of oil: fuel, or splash it on an enemy and set it alight (your DM decides the details).',
+  i07: 'One day of food each. Going without food or water causes Exhaustion.',
+  i10: 'A torch burns for 1 hour, shedding bright light 20 feet and dim light 20 feet more. He has no darkvision, so these matter in Barovia.',
+  i12: 'Thrown in place of one attack at a creature within 20 feet: Dexterity save (DC 8 + his Dex modifier + Proficiency Bonus), 2d8 Radiant to a Fiend or Undead that fails. 25 GP each.',
+  i13: 'Ten uses. Spend one to stabilize a dying creature at 0 HP without a Wisdom (Medicine) check.',
+  i14: 'Vampires cast no reflection. A quick look can tell you a lot.',
+  i15: 'Gives Advantage on Strength checks where leverage helps: coffin lids, stuck doors, nailed crates.',
+  i18: 'His trinket: one knot for every monster he has killed. The Ledger tab keeps the count.'
+};
+
+/* ---------------- State ---------------- */
+const DOC_PATH = 'characters/kazimir';
+const LS_KEY = 'kazimir-companion-v1';
+const CLIENT = Math.random().toString(36).slice(2, 10);
+const S = { open: new Set(), roll: null, showConds: false, undo: [], prev: null, coinAmt: '', coinType: 'gp', c: null, tab: 'play', db: null, docRef: null, notes: [], notesReady: false, conn: 'loading', saving: false, dirty: false, layer: null, noteQuery: '', noteTag: 'all', dl: null };
+const GROUPS = { roll: [['roll', 'Roll']], fight: [['play', 'Play'], ['actions', 'Actions'], ['ledger', 'Ledger']], kaz: [['sheet', 'Sheet'], ['story', 'Story'], ['bag', 'Pack'], ['notes', 'Notes']] };
+const TABS = ['play', 'actions', 'ledger', 'roll', 'sheet', 'story', 'bag', 'notes'];
+const groupOf = t => t === 'roll' ? 'roll' : GROUPS.fight.some(x => x[0] === t) ? 'fight' : 'kaz';
+S.lastSub = { roll: 'roll', fight: 'play', kaz: 'sheet' };
+try { const t = localStorage.getItem(LS_KEY + '-tab'); if (t && TABS.includes(t)) S.tab = t; const ls = JSON.parse(localStorage.getItem(LS_KEY + '-sub') || 'null'); if (ls) Object.assign(S.lastSub, ls); } catch (e) {}
+S.lastSub[groupOf(S.tab)] = S.tab;
+function goTab(t) { S.tab = t; S.lastSub[groupOf(t)] = t; try { localStorage.setItem(LS_KEY + '-tab', t); localStorage.setItem(LS_KEY + '-sub', JSON.stringify(S.lastSub)); } catch (e) {} render(); window.scrollTo(0, 0); }
+
+const $ = sel => document.querySelector(sel);
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', '\'': '&#39;' }[ch]));
+const sg = n => (n >= 0 ? '+' : '−') + Math.abs(n);
+const mod = s => Math.floor((s - 10) / 2);
+const clone = o => JSON.parse(JSON.stringify(o));
+const uid = () => Math.random().toString(36).slice(2, 10);
+
+/* ---------------- Derived numbers ---------------- */
+function hasFeat(id) { return (S.c.feats || []).some(f => f.id === id); }
+function hasStyle(id) { return (S.c.styles || []).includes(id); }
+function weaponKind(w) { return WPN[w.kind] || WPN.club; }
+function mastered(kind) { return (S.c.masteries || []).includes(kind); }
+function D() {
+  const c = S.c, L = c.level;
+  const m = Object.fromEntries(AB.map(a => [a, mod(c.abilities[a])]));
+  const pb = Math.ceil(L / 4) + 1;
+  const exh = c.exhaustion || 0;
+  const hpMax = (c.hpRolls || []).reduce((a, b) => a + b, 0) + L * m.con + (hasFeat('tough') ? 2 * L : 0) + (c.boon && c.boon.id === 'fortitude' ? 40 : 0);
+  const allSkills = c.boon && c.boon.id === 'skill';
+  const skill = id => {
+    const sk = SKN[id]; const p = allSkills || (c.skillProf || []).includes(id); const e = (c.expertise || []).includes(id);
+    return { v: m[sk[2]] + (e ? 2 * pb : p ? pb : 0), p, e };
+  };
+  const save = a => { const p = (c.saveProf || []).includes(a); return { v: m[a] + (p ? pb : 0), p }; };
+  const ar = ARMORS[c.armor] || ARMORS.none;
+  const dexPart = ar[2] === 'full' ? m.dex : ar[2] === 'max2' ? Math.min(2, m.dex) : 0;
+  const ac = ar[1] + dexPart + (c.shield ? 2 : 0) + (hasStyle('defense') && c.armor !== 'none' ? 1 : 0);
+  const heavyPenalty = ar[4] && c.abilities.str < ar[4] ? 10 : 0;
+  return {
+    L, m, pb, hpMax, exh, skill, save, ac, armor: ar,
+    init: m.dex + (hasFeat('alert') ? pb : 0), initAdv: L >= 3,
+    speed: Math.max(0, 30 + (hasFeat('speedy') ? 10 : 0) + (c.boon && c.boon.id === 'speed' ? 30 : 0) - heavyPenalty - 5 * exh),
+    attacks: attacksPer(L), crit: critMin(L),
+    sw: swUses(L), surge: surgeUses(L), indom: indomUses(L), cap: masteryCap(L) + (c.extraMastery || 0),
+    passive: 10 + skill('perception').v,
+    styleDC: 8 + m.str + pb, holyDC: 8 + m.dex + pb,
+    dead: c.deathF >= 3 || exh >= 6,
+    stable: c.hp <= 0 && c.deathS >= 3 && c.deathF < 3
+  };
+}
+// Attack numbers for one weapon
+function weaponStats(w, d) {
+  const k = weaponKind(w);
+  const useDex = k.ranged || (k.finesse && d.m.dex > d.m.str);
+  const abil = useDex ? 'dex' : 'str';
+  const thrownAttack = k.ranged ? false : (w.chained || false);
+  const ranged = k.ranged || w.chained;
+  const toHit = d.m[abil] + d.pb + (w.bonus || 0) + (ranged && k.ranged && hasStyle('archery') ? 2 : 0);
+  const dmgFlat = d.m[abil] + (w.bonus || 0) + ((w.chained || thrownAttack) && k.thrown && hasStyle('thrown') ? 2 : 0);
+  const range = w.chained ? '30 ft (chain)' : k.ranged || k.thrown ? (k.range + ' ft') : (k.reach ? 'reach 10 ft' : 'melee');
+  const gwf = hasStyle('gwf') && !ranged && !w.chained && (k.two || k.versatile);
+  return { k, abil, toHit, dmgFlat, range, gwf, ranged: !!ranged, mastery: mastered(k.kind) ? k.mastery : null };
+}
+
+/* ---------------- Persistence ---------------- */
+function setStatus(kind, text) {
+  const el = $('#status'); if (!el) return;
+  el.className = 'status ' + (kind || '');
+  el.querySelector('span').textContent = text;
+}
+function mirrorLocal() { try { localStorage.setItem(LS_KEY, JSON.stringify(S.c)); } catch (e) {} }
+function readLocal() { try { const v = localStorage.getItem(LS_KEY); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+let saveTimer = null;
+function resetUndo() { S.undo = []; S.prev = S.c ? clone(S.c) : null; }
+function commit(opts) {
+  opts = opts || {};
+  if (!opts.noUndo && S.prev) { S.undo.push(S.prev); if (S.undo.length > 30) S.undo.shift(); }
+  S.c.updated = Date.now();
+  S.c.client = CLIENT;
+  S.prev = clone(S.c);
+  mirrorLocal();
+  S.dirty = true;
+  render(opts.keepLayer);
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(flush, 700);
+}
+async function flush() {
+  if (!S.docRef || !S.dirty) return;
+  if (S.saving) { clearTimeout(saveTimer); saveTimer = setTimeout(flush, 400); return; }
+  S.saving = true; S.dirty = false;
+  setStatus('warn', 'Saving…');
+  try {
+    await S.docRef.set(clone(S.c));
+    S.retryMs = 0;
+    setStatus('ok', 'Saved');
+  } catch (e) {
+    S.dirty = true;
+    const code = e && e.code;
+    if (code === 'invalid_argument' || code === 'quota_exceeded' || code === 'revoked' || code === 'not_granted') {
+      setStatus('warn', 'Cloud refused the save: kept on this device');
+    } else {
+      S.retryMs = Math.min(30000, (S.retryMs || 1000) * 2);
+      clearTimeout(saveTimer); saveTimer = setTimeout(flush, S.retryMs + Math.random() * 500);
+      setStatus('warn', 'Offline: will keep trying to save');
+    }
+  } finally { S.saving = false; }
+}
+async function boot() {
+  render();
+  let db = null;
+  try { db = window.claude && window.claude.use ? await window.claude.use('db') : null; } catch (e) { db = null; }
+  try { S.dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null; } catch (e) { S.dl = null; }
+  if (!db) {
+    const local = readLocal();
+    if (local) { S.c = upgrade(local); S.conn = 'local'; setStatus('warn', 'Saved on this device only'); }
+    else { S.conn = 'none'; setStatus('warn', 'Character data unavailable'); }
+    S.notesReady = true;
+    render();
+    return;
+  }
+  S.db = db;
+  S.docRef = db.doc(DOC_PATH);
+  let settled = false;
+  const timer = setTimeout(() => {
+    if (settled) return;
+    const local = readLocal();
+    if (!S.c && local) { S.c = upgrade(local); S.conn = 'local'; render(); }
+    setStatus('warn', S.c ? 'Offline: changes kept on this device' : 'Can\'t reach saved data yet');
+  }, 10000);
+  S.docRef.onSnapshot(snap => {
+    if (!snap.metadata.fromCache) { settled = true; clearTimeout(timer); }
+    if (!snap.exists) {
+      if (!snap.metadata.fromCache) {
+        const local = readLocal();
+        if (local && !S.c) { S.c = upgrade(local); S.conn = 'cloud'; S.dirty = true; flush(); }
+        else if (!S.c) { S.conn = 'missing'; setStatus('warn', 'No character saved yet'); }
+        render();
+      }
+      return;
+    }
+    const data = snap.data();
+    if (snap.metadata.hasPendingWrites) return;
+    if (data.client === CLIENT && S.c) { if (!snap.metadata.fromCache) setStatus('ok', 'Saved'); return; }
+    if (S.dirty && S.c) return;
+    if (!S.c) {
+      const local = readLocal();
+      if (local && (local.updated || 0) > (data.updated || 0)) {
+        S.c = upgrade(local); S.conn = 'cloud'; S.dirty = true; resetUndo(); render(true);
+        setStatus('warn', 'Uploading newer changes from this device…'); flush(); return;
+      }
+    } else if ((S.c.updated || 0) > (data.updated || 0)) { S.dirty = true; flush(); return; }
+    S.c = upgrade(clone(data)); S.conn = 'cloud'; resetUndo();
+    mirrorLocal();
+    if (!snap.metadata.fromCache) setStatus('ok', 'Synced');
+    render(true);
+  }, () => {
+    settled = true; clearTimeout(timer);
+    const local = readLocal();
+    if (!S.c && local) S.c = upgrade(local);
+    S.conn = S.c ? 'local' : 'none';
+    setStatus('warn', 'Cloud save unavailable: using this device');
+    render();
+  });
+  const notesCol = db.collection(DOC_PATH + '/notes');
+  S.notesCol = notesCol;
+  notesCol.onSnapshot(qs => {
+    S.notes = qs.docs.map(dd => Object.assign({ id: dd.id }, dd.data())).sort((a, b) => (b.updated || 0) - (a.updated || 0));
+    S.notesReady = true; S.notesError = false;
+    if (S.tab === 'notes' && !S.layer) render();
+    syncPending();
+  }, () => { S.notesReady = true; S.notesError = true; if (S.tab === 'notes') render(); });
+}
+function upgrade(c) {
+  c.uses = Object.assign({ sw: 0, surge: 0, indom: 0, luck: 0 }, c.uses || {});
+  ['feats', 'styles', 'masteries', 'saveProf', 'skillProf', 'expertise', 'languages', 'inventory', 'history', 'conditions', 'hpRolls', 'weapons', 'ledger'].forEach(k => { if (!Array.isArray(c[k])) c[k] = []; });
+  c.coins = Object.assign({ cp: 0, sp: 0, ep: 0, gp: 0, pp: 0 }, c.coins || {});
+  Object.keys(c.coins).forEach(k => { const v = +c.coins[k]; c.coins[k] = isFinite(v) && v >= 0 ? Math.floor(v) : 0; });
+  c.abilities = Object.assign({ str: 10, dex: 10, con: 10, int: 10, wis: 10, cha: 10 }, c.abilities || {});
+  AB.forEach(a => { const v = +c.abilities[a]; c.abilities[a] = isFinite(v) ? Math.max(1, Math.min(30, Math.round(v))) : 10; });
+  c.level = Math.max(1, Math.min(20, Math.round(+c.level) || 1));
+  c.hpRolls = c.hpRolls.map(x => +x).filter(x => isFinite(x));
+  while (c.hpRolls.length < c.level) c.hpRolls.push(c.hpRolls.length ? 6 : 10);
+  const num = (k, def) => { const v = +c[k]; c[k] = isFinite(v) && v >= 0 ? v : def; };
+  num('temp', 0); num('hdSpent', 0); num('deathS', 0); num('deathF', 0); num('exhaustion', 0); num('pendingStyles', 0);
+  if (!isFinite(+c.hp) || c.hp === null || c.hp === '') c.hp = null; else c.hp = Math.max(0, +c.hp);
+  if (typeof c.heroic !== 'boolean') c.heroic = true;
+  if (typeof c.shield !== 'boolean') c.shield = false;
+  if (!ARMORS[c.armor]) c.armor = 'none';
+  c.turn = c.turn && typeof c.turn === 'object' ? c.turn : {};
+  c.weapons = c.weapons.filter(w => w && w.id && WPN[w.kind]);
+  c.ledger = c.ledger.filter(e => e && e.id).map(e => Object.assign({ count: 0, notes: '' }, e));
+  return c;
+}
+function fixHp() { if (S.c && S.c.hp === null) S.c.hp = D().hpMax; }
+
+/* ---------------- Rendering ---------------- */
+function render(keepLayer) {
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === groupOf(S.tab)));
+  const v = $('#view');
+  if (!S.c) {
+    $('#subtitle').textContent = 'Fighter companion';
+    let msg = '<p>Loading Kazimír…</p>';
+    if (S.conn === 'missing') msg = '<h3>No character saved yet</h3><p class="muted">Kazimír\'s data hasn\'t been set up in this app. Ask Claude to load him in, or restore a backup file.</p><label class="btn">Restore backup<input type="file" id="importFile" accept="application/json,.json" hidden></label>';
+    if (S.conn === 'none') msg = '<h3>Character data unavailable</h3><p class="muted">Open this page in claude.ai while signed in to load Kazimír, or restore a backup file.</p><label class="btn">Restore backup<input type="file" id="importFile" accept="application/json,.json" hidden></label>';
+    v.innerHTML = '<div class="card empty">' + msg + '</div>';
+    return;
+  }
+  fixHp();
+  if (!S.prev) S.prev = clone(S.c);
+  const ub = $('#undoBtn'); if (ub) ub.hidden = !S.undo.length;
+  const d = D();
+  $('#subtitle').textContent = 'Level ' + d.L + ' Champion Fighter';
+  const html = { play: viewPlay, actions: viewActions, ledger: viewLedger, roll: viewRoll, sheet: viewSheet, story: viewStory, bag: viewBag, notes: viewNotes }[S.tab](d);
+  const active = document.activeElement;
+  const activeId = active && active.id && v.contains(active) ? active.id : null;
+  const caret = activeId && active.selectionStart != null ? active.selectionStart : null;
+  const g = GROUPS[groupOf(S.tab)];
+  v.innerHTML = g.length < 2 ? html : `<div class="stack"><div class="subnav" role="tablist" aria-label="${groupOf(S.tab) === 'fight' ? 'Fight' : 'Kazimír'}">${g.map(x => `<button type="button" role="tab" data-sub="${x[0]}" class="${S.tab === x[0] ? 'on' : ''}" aria-selected="${S.tab === x[0]}">${x[1]}</button>`).join('')}</div>${html}</div>`;
+  if (activeId) { const el = document.getElementById(activeId); if (el) { el.focus(); if (caret != null && el.setSelectionRange) try { el.setSelectionRange(caret, caret); } catch (e) {} } }
+  if (S.layer && keepLayer !== false) renderLayer();
+}
+function pips(n, used, act, extra) {
+  let h = '';
+  for (let i = 0; i < n; i++) {
+    const isUsed = i < used;
+    h += `<button type="button" class="pip ${extra || ''} ${isUsed ? 'used' : 'full'}" data-act="${act}" data-i="${i}" aria-label="${isUsed ? 'Used' : 'Available'} ${i + 1} of ${n}"></button>`;
+  }
+  return `<div class="pips">${h}</div>`;
+}
+function pipsU(n, u) { return pips(n, S.c.uses[u] || 0, 'use').replace(/data-act="use"/g, `data-act="use" data-u="${u}"`); }
+function pipsDS(n, act, cls) {
+  let h = '';
+  for (let i = 0; i < 3; i++) h += `<button class="pip ${cls} ${i < n ? 'full' : ''}" data-act="${act}" data-i="${i}" aria-label="${i + 1}"></button>`;
+  return `<div class="pips">${h}</div>`;
+}
+function xp(key, head, body, right) {
+  const open = S.open.has(key);
+  const chev = `<span class="xp-chev" aria-hidden="true">${open ? '−' : '+'}</span>`;
+  const h = head.includes('@@') ? head.replace('@@', chev) : head.replace(/(<\/h3>|<\/b>)/, chev + '$1');
+  return `<div class="xp-wrap"><div class="spread" style="align-items:flex-start"><button class="xp-btn" data-act="xp" data-key="${key}" aria-expanded="${open}">${h}</button>${right || ''}</div>${open ? `<div class="xp-body">${body}</div>` : ''}</div>`;
+}
+const RES_X = {
+  sw: 'Second Wind: a Bonus Action heal of 1d10 + Fighter level. One use comes back on a Short Rest, all on a Long Rest. Tactical Mind can also spend a use to rescue a failed ability check.',
+  surge: 'Action Surge: one extra action on his turn, such as a second Attack action. Comes back on a Short or Long Rest.',
+  indom: 'Indomitable: when he fails a saving throw, reroll it and add his Fighter level. Comes back on a Long Rest.',
+  heroic: 'Human Resourceful: he gains Heroic Inspiration on every Long Rest. Spend it to reroll any one die and use the new roll.',
+  hd: 'Hit Dice are his healing reserve. On a Short Rest he can spend any number: roll d10 + Constitution modifier for each. All of them come back on a Long Rest.',
+  luck: 'Lucky feat: Luck Points equal to his Proficiency Bonus per Long Rest. Spend one for Advantage on a d20 test, or to impose Disadvantage on an attack against him.'
+};
+function viewPlay(d) {
+  const c = S.c;
+  const hpPct = Math.max(0, Math.min(100, Math.round(c.hp / d.hpMax * 100)));
+  const down = c.hp <= 0;
+  let h = '';
+  if (d.dead) h += `<div class="banner down"><div><b>Kazimír has died.</b> <span class="small">${c.exhaustion >= 6 ? 'Exhaustion level 6.' : 'Three failed death saves.'} If that was a mis-tap, tap Undo at the top.</span></div></div>`;
+  else if (d.stable) h += `<div class="banner down"><div><b>Stable at 0 HP.</b> <span class="small">No more death saves. He regains 1 HP after 1d4 hours, or wakes as soon as he's healed.</span></div></div>`;
+  else if (down) h += `<div class="banner down"><div><b>Down at 0 HP.</b> <span class="small">Roll a death save at the start of each turn.</span></div><button class="btn sm" data-act="roll" data-k="death">Roll</button></div>`;
+  h += `<div class="vit">
+    <div class="tile hp-tile"><span class="lbl">Hit Points</span><span class="big">${c.hp}<span class="sub"> / ${d.hpMax}</span></span>
+      <div class="hp-bar"><b class="${hpPct <= 33 ? 'low' : ''}" style="width:${hpPct}%"></b></div>
+      <span class="sub">${c.temp ? 'Temp HP ' + c.temp : (c.hp > 0 && c.hp <= d.hpMax / 2 ? 'Bloodied' : 'No temp HP')}</span></div>
+    <div class="tile"><span class="lbl">AC</span><span class="big">${d.ac}</span><span class="sub">${esc(d.armor[0])}${c.shield ? ' + Shield' : ''}</span></div>
+    <div class="tile"><span class="lbl">Speed</span><span class="big">${d.speed}</span><span class="sub">Init ${sg(d.init)}${d.initAdv ? ' Adv.' : ''}</span></div>
+  </div>
+  <div class="hp-actions">
+    <button class="btn hot" data-act="hp" data-mode="dmg">Damage</button>
+    <button class="btn pri" data-act="hp" data-mode="heal">Heal</button>
+    <button class="btn" data-act="hp" data-mode="temp">Temp HP</button>
+  </div>`;
+
+  // Attacks
+  const rows = c.weapons.map(w => {
+    const st = weaponStats(w, d);
+    const dice = `${st.k.count}d${st.k.die}${st.k.versatile ? ` (${st.k.count}d${st.k.die + 2} two-handed)` : ''}`;
+    const meta = `${sg(st.toHit)} to hit · ${dice}${st.dmgFlat ? sg(st.dmgFlat) : ''} ${st.k.type} · ${st.range}${st.mastery ? ' · ' + MASTERY[st.mastery][0] : ''}`;
+    const info = `<p>${st.ranged ? 'A ranged attack' : 'A melee attack'} with ${esc(w.name)}: d20 ${sg(st.toHit)} (${st.abil.toUpperCase()} + Proficiency${w.bonus ? ' + magic' : ''}) against the target's AC. On a hit: ${dice} ${sg(st.dmgFlat)} ${st.k.type}. Critical Hit on ${d.crit}–20: the weapon dice are doubled.</p>${st.gwf ? '<p>Great Weapon Fighting: damage dice of 1 or 2 count as 3 (the roll helper does it for you).</p>' : ''}${st.mastery ? `<p><b>${MASTERY[st.mastery][0]}:</b> ${esc(MASTERY[st.mastery][1])}</p>` : `<p class="small muted">Mastery not chosen for ${st.k.n}${st.k.mastery ? ' (' + MASTERY[st.k.mastery][0] + ')' : ''}.</p>`}${w.chained ? '<p><b>Chain:</b> after a throw, pull it back, or pull a hooked enemy closer (DM ruling).</p>' : ''}`;
+    return [w.id, w.name, meta, info];
+  });
+  h += `<div class="card"><h2>Attacks <span class="small muted" style="letter-spacing:0;text-transform:none">${d.attacks} per Attack action · crit ${d.crit}–20</span></h2>${rows.map(r => `<div style="padding:8px 0;border-bottom:1px solid var(--line)">${xp('atk:' + r[0], `<b>${esc(r[1])}</b><span class="small muted" style="display:block">${r[2]}</span>`, r[3], `<div style="display:flex;gap:6px;flex:none"><button class="btn sm" data-act="roll" data-k="atk:${r[0]}">Hit</button><button class="btn sm pri" data-act="roll" data-k="dmg:${r[0]}">Dmg</button></div>`)}</div>`).join('')}
+    <div style="padding:8px 0">${xp('atk:unarmed', `<b>Unarmed Strike</b><span class="small muted" style="display:block">${sg(d.m.str + d.pb)} to hit · ${hasStyle('unarmed') ? '1d6/1d8' : '1'}${sg(d.m.str)} Bludgeoning · Grapple/Shove DC ${d.styleDC}</span>`, `<p>A punch, kick or headbutt. Instead of damage he can Grapple or Shove: the target makes a Strength or Dexterity save against DC ${d.styleDC}.</p>`, `<button class="btn sm pri" data-act="roll" data-k="atk:unarmed">Hit</button>`)}</div></div>`;
+
+  // This turn
+  const t = c.turn || {};
+  const chips = [['action', 'Action'], ['bonus', 'Bonus Action'], ['reaction', 'Reaction']];
+  if (mastered('greataxe') || c.weapons.some(w => weaponStats(w, d).mastery === 'cleave')) chips.push(['cleave', 'Cleave']);
+  if (hasFeat('savageAttacker')) chips.push(['savage', 'Savage Attacker']);
+  h += `<div class="card"><h2>This turn <button class="btn sm" data-act="newTurn">New turn</button></h2><div class="chips">${chips.map(x => `<button class="chip ${t[x[0]] ? 'on' : ''}" data-act="turn" data-k="${x[0]}" aria-pressed="${!!t[x[0]]}">${x[1]}${t[x[0]] ? ' used' : ''}</button>`).join('')}</div><p class="small muted" style="margin-top:8px">Attack action: ${d.attacks} attack${d.attacks > 1 ? 's' : ''}. Cleave and Savage Attacker: once per turn each. Reaction: opportunity attack.</p></div>`;
+
+  // Resources
+  const res = [];
+  res.push(['Second Wind', `1d10 + ${d.L} HP · Bonus Action`, `<div class="row" style="gap:8px;flex-wrap:nowrap">${pipsU(d.sw, 'sw')}<button class="btn sm" data-act="roll" data-k="secondWind">Use</button></div>`, 'sw']);
+  if (d.surge) res.push(['Action Surge', 'One extra action · Short Rest', pipsU(d.surge, 'surge'), 'surge']);
+  if (d.indom) res.push(['Indomitable', `Reroll a failed save +${d.L} · Long Rest`, pipsU(d.indom, 'indom'), 'indom']);
+  if (hasFeat('lucky')) res.push(['Luck Points', 'Lucky feat · Long Rest', pipsU(d.pb, 'luck'), 'luck']);
+  res.push(['Heroic Inspiration', d.L >= 10 ? 'Heroic Warrior: regain it at the start of your turn in combat' : 'Reroll any die · back on a Long Rest', `<button class="pip sq ${c.heroic ? 'full' : 'used'}" data-act="heroic" aria-label="Heroic Inspiration ${c.heroic ? 'available' : 'used'}"></button>`, 'heroic']);
+  res.push(['Hit Dice', `d10 · ${d.L - c.hdSpent} of ${d.L} left`, pips(d.L, c.hdSpent, 'hd', 'sq'), 'hd']);
+  h += `<div class="card"><h2>Resources</h2><div class="trk">${res.map(r => { const key = 'res:' + r[3], open = S.open.has(key); return `<div class="trk-row" style="${open ? 'border-bottom:0' : ''}"><button class="xp-btn" data-act="xp" data-key="${key}" aria-expanded="${open}"><b>${r[0]}</b><span class="xp-chev" aria-hidden="true">${open ? '−' : '+'}</span><span class="small muted" style="display:block">${r[1]}</span></button>${r[2]}</div>${open ? `<div class="trk-x xp-body"><p>${esc(RES_X[r[3]])}</p></div>` : ''}`; }).join('')}</div></div>`;
+
+  if (down || c.deathS || c.deathF) {
+    h += `<div class="card"><h2>Death Saves</h2><div class="trk"><div class="trk-row"><b>Successes</b>${pipsDS(c.deathS, 'dsS', 'dsg')}</div><div class="trk-row"><b>Failures</b>${pipsDS(c.deathF, 'dsF', 'dsx')}</div></div>${d.L >= 18 ? '<p class="small muted">Survivor: Advantage on death saves; 18–20 counts as a 20.</p>' : hasFeat('durable') ? '<p class="small muted">Durable: Advantage on death saves.</p>' : ''}</div>`;
+  }
+  const active = c.conditions || [];
+  const condList = S.showConds ? CONDITIONS : CONDITIONS.filter(x => active.includes(x[0]));
+  h += `<div class="card"><h2>Conditions <button class="btn sm" data-act="condToggle" aria-expanded="${S.showConds}">${S.showConds ? 'Done' : 'Add'}</button></h2><div class="chips">${condList.length ? condList.map(x => `<button class="chip ${active.includes(x[0]) ? 'on' : ''}" data-act="cond" data-id="${x[0]}" aria-pressed="${active.includes(x[0])}">${x[1]}${!S.showConds ? ' ×' : ''}</button>`).join('') : '<span class="muted small">None. Tap Add to mark one.</span>'}</div>
+    <div class="spread" style="margin-top:10px"><div><b>Exhaustion</b> <span class="small muted">${c.exhaustion ? (c.exhaustion >= 6 ? 'Level 6: death' : `−${2 * c.exhaustion} to d20 tests, −${5 * c.exhaustion} ft speed`) : 'None'}</span></div><div class="stepper"><button class="btn" data-act="exh" data-d="-1" aria-label="Less exhaustion">−</button><b>${c.exhaustion}</b><button class="btn" data-act="exh" data-d="1" aria-label="More exhaustion">+</button></div></div>
+    ${active.length ? `<div class="cond-notes" style="margin-top:10px">${active.map(id => `<p><b>${COND[id][1]}:</b> ${esc(COND[id][2])}</p>`).join('')}</div>` : ''}
+  </div>`;
+  h += `<div class="grid2"><button class="btn full" data-act="shortRest">Short Rest</button><button class="btn full pri" data-act="longRest">Long Rest</button></div>`;
+  return `<div class="stack">${h}</div>`;
+}
+
+function viewActions(d) {
+  const filtered = ACTION_CARDS.filter(a => a[0] !== 'surge' || d.surge).filter(a => a[0] !== 'cleave' || mastered('greataxe')).filter(a => !['chainThrow', 'chainBack', 'chainPull'].includes(a[0]) || S.c.weapons.some(w => w.chained));
+  const card = a => {
+    let full = a[4];
+    if (a[0] === 'attack') full += ` Right now: ${d.attacks} attack${d.attacks > 1 ? 's' : ''} per Attack action.`;
+    if (a[0] === 'grapple' || a[0] === 'shove') full += ` His DC: ${d.styleDC}.`;
+    if (a[0] === 'holyWater') full += ` His DC: ${d.holyDC}.`;
+    if (a[0] === 'secondWind') full += ` Right now: 1d10 + ${d.L}, ${d.sw - S.c.uses.sw} of ${d.sw} uses left.`;
+    const btn = a[5] ? `<button class="btn sm" data-act="roll" data-k="${a[5]}">Roll</button>` : '';
+    return `<div class="feat">${xp('act:' + a[0], `<h3>${esc(a[1])}@@ <span class="tag">${esc(a[2])}</span></h3><span class="small muted" style="display:block">${esc(a[3])}</span>`, `<p>${esc(full)}</p>`, btn)}</div>`;
+  };
+  return `<div class="stack"><div class="card"><h2>On his turn</h2><p class="small muted">Move up to his Speed, take one action, and a Bonus Action if something gives him one. Tap any action for the full rules.</p>${filtered.map(card).join('')}</div></div>`;
+}
+
+function viewLedger(d) {
+  const c = S.c;
+  const total = c.ledger.reduce((s, e) => s + (e.count || 0), 0);
+  let h = `<div class="card" style="text-align:center"><span class="lbl">Knots on the cord</span><div class="big" style="font-size:44px;font-weight:600">${total}</div><p class="small muted">One knot for every monster he has killed.</p></div>`;
+  h += `<div class="card"><h2>Hunted <button class="btn sm pri" data-act="ledgerAdd">Add creature</button></h2>`;
+  if (!c.ledger.length) h += '<p class="muted">No knots yet. Add a creature the first time he kills one.</p>';
+  h += c.ledger.map(e => {
+    const lore = LORE[e.kind];
+    const name = e.name || (lore ? lore[0] : 'Unknown');
+    let body = '';
+    if (lore) {
+      body += `<p><b>Hunter's lore:</b> ${esc(lore[1])}</p>`;
+      if (lore[2]) body += S.open.has('cos:' + e.id) ? `<p class="tip"><b>Barovia:</b> ${esc(lore[2])}</p><button class="btn sm ghost" data-act="xp" data-key="cos:${e.id}">Hide Barovia lore</button>` : `<button class="btn sm" data-act="xp" data-key="cos:${e.id}">Show Barovia lore (mild Curse of Strahd spoiler)</button>`;
+    }
+    body += `<p><b>Your notes:</b> ${e.notes ? esc(e.notes) : '<span class="muted">none yet</span>'}</p><div class="row"><button class="btn sm" data-act="ledgerEdit" data-id="${e.id}">Edit notes</button></div>`;
+    const stepper = `<div class="stepper"><button class="btn" data-act="knot" data-id="${e.id}" data-d="-1" aria-label="One less ${esc(name)}">−</button><b>${e.count}</b><button class="btn" data-act="knot" data-id="${e.id}" data-d="1" aria-label="One more ${esc(name)}">+</button></div>`;
+    return `<div style="padding:8px 0;border-bottom:1px solid var(--line)">${xp('led:' + e.id, `<b>${esc(name)}</b>`, body, stepper)}</div>`;
+  }).join('');
+  h += '</div>';
+  return `<div class="stack">${h}</div>`;
+}
+
+function viewStory() {
+  let h = `<div class="card"><h2>${esc(STORY.name)}</h2><p class="small muted">${esc(STORY.nameNote)}</p></div>`;
+  h += `<div class="card"><h2>Backstory</h2><div class="prose">${STORY.backstory.map(p => `<p>${esc(p)}</p>`).join('')}</div></div>`;
+  h += `<div class="card"><h2>Appearance</h2><div class="prose"><p>${esc(STORY.appearance)}</p></div></div>`;
+  h += `<div class="card"><h2>Personality</h2>${STORY.traits.map(t => `<div class="feat"><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p></div>`).join('')}</div>`;
+  h += `<div class="card"><h2>Trinket</h2><p>${esc(STORY.trinket)}</p></div>`;
+  h += `<div class="card"><h2>Threads for the DM</h2>${STORY.hooks.map((t, i) => `<div class="feat">${xp('hook:' + i, `<h3>${esc(t[0])}</h3>`, `<p>${esc(t[1])}</p>`)}</div>`).join('')}</div>`;
+  h += `<div class="card"><h2>How he talks</h2><ul class="plain">${STORY.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul></div>`;
+  return `<div class="stack">${h}</div>`;
+}
+
+function viewBag() {
+  const c = S.c;
+  let h = `<div class="card"><h2>Coins</h2><div class="coins">${['cp', 'sp', 'ep', 'gp', 'pp'].map(k => `<label class="coin"><span class="lbl">${k.toUpperCase()}</span><input id="coin-${k}" inputmode="numeric" data-coin="${k}" value="${c.coins[k]}" aria-label="${k.toUpperCase()}"></label>`).join('')}</div>
+    <div class="row" style="margin-top:10px;flex-wrap:nowrap"><input class="in" id="coinAmt" inputmode="numeric" placeholder="Amount" value="${esc(S.coinAmt)}" aria-label="Amount" style="flex:1;min-width:0"><select class="in" id="coinType" aria-label="Coin" style="width:auto">${['cp', 'sp', 'ep', 'gp', 'pp'].map(k => `<option value="${k}" ${S.coinType === k ? 'selected' : ''}>${k.toUpperCase()}</option>`).join('')}</select><button class="btn" data-act="coinMove" data-d="1">Gain</button><button class="btn" data-act="coinMove" data-d="-1">Spend</button></div></div>`;
+  h += `<div class="card"><h2>Items <button class="btn sm pri" data-act="item" data-id="">Add item</button></h2>${c.inventory.length ? c.inventory.map(it => { const open = S.open.has('it:' + it.id); return `<div class="item"><button class="xp-btn" style="grid-column:1" data-act="xp" data-key="it:${it.id}" aria-expanded="${open}"><span class="nm">${esc(it.name)}</span><span class="xp-chev" aria-hidden="true">${open ? '−' : '+'}</span><span class="note" style="display:block">${esc(it.note || '')}</span></button>${open ? `<div class="xp-body" style="grid-column:1 / -1;grid-row:3">${ITEM_X[it.id] ? `<p>${esc(ITEM_X[it.id])}</p>` : ''}<button class="btn sm" data-act="item" data-id="${it.id}" style="justify-self:start">Edit item</button></div>` : ''}<div class="stepper"><button class="btn" data-act="qty" data-id="${it.id}" data-d="-1" aria-label="One less ${esc(it.name)}">−</button><b>${it.qty}</b><button class="btn" data-act="qty" data-id="${it.id}" data-d="1" aria-label="One more ${esc(it.name)}">+</button></div></div>`; }).join('') : '<p class="muted">The pack is empty.</p>'}</div>`;
+  return `<div class="stack">${h}</div>`;
+}
+
+const NOTE_TAGS = ['NPC', 'Place', 'Clue', 'Quest', 'Loot', 'Session'];
+const NOTES_LS = LS_KEY + '-notes';
+function readPending() { try { const v = JSON.parse(localStorage.getItem(NOTES_LS) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+function writePending(list) { try { localStorage.setItem(NOTES_LS, JSON.stringify(list)); } catch (e) {} }
+function allNotes() {
+  const pend = readPending();
+  const replaced = new Set(pend.map(p => p.cloudId).filter(Boolean));
+  return pend.map(p => Object.assign({}, p, { pending: true })).concat(S.notes.filter(n => !replaced.has(n.id))).sort((a, b) => (b.updated || 0) - (a.updated || 0));
+}
+async function syncPending() {
+  if (!S.notesCol || S.syncingNotes) return;
+  const pend = readPending(); if (!pend.length) return;
+  S.syncingNotes = true;
+  for (const p of pend) {
+    try {
+      const body = { title: p.title || '', tag: p.tag || 'NPC', body: p.body || '', created: p.created || Date.now(), updated: p.updated || Date.now() };
+      await S.notesCol.doc(p.cloudId || p.id).set(body);
+      writePending(readPending().filter(x => x.id !== p.id));
+    } catch (e) { break; }
+  }
+  S.syncingNotes = false;
+  if (S.tab === 'notes' && !S.layer) render();
+}
+function viewNotes() {
+  const q = S.noteQuery.trim().toLowerCase();
+  const notes = allNotes();
+  const list = notes.filter(n => (S.noteTag === 'all' || n.tag === S.noteTag) && (!q || ((n.title || '') + ' ' + (n.body || '')).toLowerCase().includes(q)));
+  let h = `<div class="row"><input class="in" id="noteSearch" placeholder="Search notes" value="${esc(S.noteQuery)}" style="flex:1;min-width:0" aria-label="Search notes"><button class="btn pri" data-act="note" data-id="">New note</button></div>`;
+  h += `<div class="chips">${['all'].concat(NOTE_TAGS).map(t => `<button class="chip ${S.noteTag === t ? 'on' : ''}" data-act="noteTag" data-t="${t}">${t === 'all' ? 'All' : t}</button>`).join('')}</div>`;
+  const pendingCount = notes.filter(n => n.pending).length;
+  if (!S.notesCol || S.notesError) h += `<div class="card"><p class="small muted">Offline: notes are kept on this device and sync when the app reaches the cloud again.</p></div>`;
+  else if (pendingCount) h += `<div class="card"><p class="small muted">${pendingCount} note${pendingCount > 1 ? 's' : ''} waiting to sync.</p></div>`;
+  if (S.notesCol && !S.notesReady && !pendingCount) h += '<div class="card"><p class="muted">Loading notes…</p></div>';
+  else if (!notes.length) h += '<div class="card empty"><h3>No notes yet</h3><p class="muted">Jot down NPCs, places and clues from Barovia. Tap "New note" to start.</p></div>';
+  else if (!list.length) h += '<div class="card"><p class="muted">No notes match.</p></div>';
+  else h += list.map(n => `<button class="note-card" data-act="note" data-id="${n.id}"><div class="spread"><b>${esc(n.title || 'Untitled')}</b><span class="row" style="gap:4px">${n.pending ? '<span class="tag">Not synced</span>' : ''}<span class="tag">${esc(n.tag || 'Note')}</span></span></div><div class="body">${esc(n.body || '')}</div><span class="small muted">${new Date(n.updated || n.created || Date.now()).toLocaleDateString()}</span></button>`).join('');
+  return `<div class="stack">${h}</div>`;
+}
+
+function featName(f) { return ORIGIN_FEATS[f.id] ? ORIGIN_FEATS[f.id][0] : GF[f.id] ? GF[f.id].n : f.id === 'asi' ? 'Ability Score Improvement' : STYLES[f.id] ? STYLES[f.id][0] : f.id; }
+function featText(f) { return ORIGIN_FEATS[f.id] ? ORIGIN_FEATS[f.id][1] : GF[f.id] ? GF[f.id].s + (GF[f.id].pre && GF[f.id].pre !== 'None' ? ' Prerequisite: ' + GF[f.id].pre + '.' : '') : STYLES[f.id] ? STYLES[f.id][1] : ''; }
+function viewSheet(d) {
+  const c = S.c;
+  const open = Math.max(0, d.cap - c.masteries.length);
+  let h = '';
+  if (open || c.pendingStyles) h += `<div class="banner"><div class="small">${open ? `<b>${open}</b> Weapon Mastery slot${open > 1 ? 's' : ''} open (fine to leave empty). ` : ''}${c.pendingStyles ? `<b>${c.pendingStyles}</b> Fighting Style to choose.` : ''}</div><button class="btn sm" data-act="${c.pendingStyles ? 'styleEdit' : 'masteryEdit'}">Choose</button></div>`;
+  h += `<div class="card"><h2>Abilities</h2><div class="ab-grid">${AB.map(a => `<button class="ab" data-act="roll" data-k="check-${a}"><div class="lbl">${ABN[a].slice(0, 3)}</div><div class="m">${sg(d.m[a])}</div><div class="small muted">${c.abilities[a]}</div></button>`).join('')}</div>
+    <div class="grid3" style="margin-top:8px"><div class="tile"><span class="lbl">Prof.</span><span class="big">${sg(d.pb)}</span></div><div class="tile"><span class="lbl">Passive Perc.</span><span class="big">${d.passive}</span></div><div class="tile"><span class="lbl">HP max</span><span class="big">${d.hpMax}</span></div></div></div>`;
+  h += `<div class="cols"><div class="card"><h2>Saving Throws</h2><div class="lst">${AB.map(a => { const s = d.save(a); return `<button data-act="roll" data-k="save-${a}"><i class="dot ${s.p ? 'p' : ''}"></i><span>${ABN[a]}</span><b class="num">${sg(s.v)}</b></button>`; }).join('')}</div></div>
+    <div class="card"><h2>Skills</h2><div class="lst">${SKILLS.map(sk => { const s = d.skill(sk[0]); return `<button data-act="roll" data-k="skill-${sk[0]}"><i class="dot ${s.e ? 'e' : s.p ? 'p' : ''}"></i><span>${sk[1]} <span class="small muted">${sk[2].toUpperCase()}</span></span><b class="num">${sg(s.v)}</b></button>`; }).join('')}</div></div></div>`;
+  // Armor and weapons
+  h += `<div class="card"><h2>Armor</h2><div class="row" style="flex-wrap:nowrap"><select class="in" id="armorSel" aria-label="Armor" style="flex:1;min-width:0">${Object.keys(ARMORS).map(k => `<option value="${k}" ${c.armor === k ? 'selected' : ''}>${ARMORS[k][0]} (${ARMORS[k][2] === 'full' ? ARMORS[k][1] + ' + Dex' : ARMORS[k][2] === 'max2' ? ARMORS[k][1] + ' + Dex, max 2' : ARMORS[k][1]})</option>`).join('')}</select><button class="chip ${c.shield ? 'on' : ''}" data-act="shieldToggle" aria-pressed="${c.shield}">Shield</button></div><p class="small muted" style="margin-top:6px">AC ${d.ac}${d.armor[3] ? ' · Disadvantage on Stealth' : ''}${hasStyle('defense') ? ' · includes Defense +1' : ''}${c.shield ? ' · a shield needs a free hand: not with the two-handed axe' : ''}</p></div>`;
+  h += `<div class="card"><h2>Weapons <button class="btn sm" data-act="weapon" data-id="">Add weapon</button></h2>${c.weapons.map(w => { const st = weaponStats(w, d); return `<div class="trk-row"><div class="trk-name"><b>${esc(w.name)}</b><span class="small muted">${st.k.n}${w.bonus ? ' +' + w.bonus : ''} · ${sg(st.toHit)} · ${st.k.count}d${st.k.die}${sg(st.dmgFlat)}</span></div><button class="btn sm" data-act="weapon" data-id="${w.id}">Edit</button></div>`; }).join('')}</div>`;
+  h += `<div class="card"><h2>Weapon Mastery <span class="small muted" style="letter-spacing:0;text-transform:none">${c.masteries.length} of ${d.cap} slots</span></h2>${c.masteries.map(k => `<div class="feat">${xp('mas:' + k, `<h3>${esc(WPN[k] ? WPN[k].n : k)}@@ <span class="tag">${esc(MASTERY[WPN[k].mastery][0])}</span></h3>`, `<p>${esc(MASTERY[WPN[k].mastery][1])}</p>`)}</div>`).join('')}${open ? `<p class="small muted" style="margin-top:6px">${open} open slot${open > 1 ? 's' : ''}. Leave empty until he carries a weapon worth mastering.</p>` : ''}<div class="row" style="margin-top:8px"><button class="btn sm" data-act="masteryEdit">Change masteries</button></div></div>`;
+  h += `<div class="card"><h2>Level</h2><div class="spread"><div><b>Level ${d.L}</b> <span class="muted small">Fighter (Champion)</span></div><div class="row">${c.history.length ? '<button class="btn sm" data-act="undoLevel">Undo last level-up</button>' : ''}<button class="btn pri" data-act="levelUp" ${d.L >= 20 ? 'disabled' : ''}>${d.L >= 20 ? 'Max level' : 'Level up to ' + (d.L + 1)}</button></div></div></div>`;
+  // Features
+  const feats = FEATURES.filter(f => f[0] <= d.L && f[1] !== 'Epic Boon');
+  h += `<div class="card"><h2>Features</h2><p class="small muted">Tap any feature for the full explanation.</p>${feats.map(f => `<div class="feat">${xp('ft:' + f[1], `<h3>${esc(f[1])}@@ <span class="tag">Level ${f[0]}${f[0] === 3 || f[0] === 7 || f[0] === 10 || f[0] === 15 || f[0] === 18 ? ' · Champion' : ''}</span></h3><span class="small muted" style="display:block">${esc(f[2])}</span>`, `<p>${esc(f[3])}</p>${f[4] ? `<p class="tip">${esc(f[4])}</p>` : ''}`)}</div>`).join('')}</div>`;
+  // Styles and feats
+  h += `<div class="card"><h2>Fighting Styles</h2>${c.styles.map(s => `<div class="feat">${xp('sty:' + s, `<h3>${esc(STYLES[s][0])}</h3>`, `<p>${esc(STYLES[s][1])}</p>`)}</div>`).join('')}${c.pendingStyles ? '<button class="btn sm" data-act="styleEdit">Choose Fighting Style</button>' : ''}</div>`;
+  const boon = c.boon ? `<div class="feat">${xp('boon', `<h3>${esc(BOONS[c.boon.id][0])}@@ <span class="tag">Epic Boon</span></h3>`, `<p>${esc(BOONS[c.boon.id][1])}</p>`)}</div>` : '';
+  h += `<div class="card"><h2>Feats &amp; Traits</h2>${c.feats.map(f => `<div class="feat">${xp('feat:' + f.id + ':' + (f.src || ''), `<h3>${esc(featName(f))}${f.choice ? ' (' + esc(f.choice) + ')' : ''}@@ <span class="tag">${esc(f.src || '')}</span></h3>${f.note ? `<span class="small muted" style="display:block">${esc(f.note)}</span>` : ''}`, `<p>${esc(featText(f) || f.note || '')}</p>`)}</div>`).join('')}${boon}
+    <div class="feat">${xp('feat:human', '<h3>Human@@ <span class="tag">Species</span></h3><span class="small muted" style="display:block">Resourceful, Skillful, Versatile</span>', '<p>Resourceful: Heroic Inspiration whenever he finishes a Long Rest. Skillful: proficiency in Religion. Versatile: the Tough feat.</p>')}</div></div>`;
+  h += `<div class="card"><h2>Proficiencies</h2><div class="stack small"><p><b>Armor:</b> Light, Medium and Heavy armor; Shields</p><p><b>Weapons:</b> Simple and Martial weapons</p><p><b>Tools:</b> Gaming set (dice)</p><p><b>Languages:</b> ${esc(c.languages.join(', '))}</p></div></div>`;
+  h += `<div class="card"><h2>Rules basics</h2><p class="small muted">New to D&amp;D? Tap a topic.</p>${GLOSS.map((g, i) => `<div class="feat">${xp('gl:' + i, `<h3>${esc(g[0])}</h3>`, `<p>${esc(g[1])}</p>`)}</div>`).join('')}</div>`;
+  h += `<div class="card"><h2>Backup</h2><p class="small muted">Save a copy of Kazimír to a file, or restore one.</p><div class="row" style="margin-top:8px">${S.dl ? '<button class="btn" data-act="export">Save backup file</button>' : ''}<label class="btn">Restore backup<input type="file" id="importFile" accept="application/json,.json" hidden></label></div></div>`;
+  return `<div class="stack">${h}</div>`;
+}
+
+/* ---------------- Layers ---------------- */
+function openLayer(layer) { S.layer = layer; renderLayer(); }
+function closeLayer() { S.layer = null; $('#layer').innerHTML = ''; }
+function renderLayer() {
+  if (S.inLayerRender) return;
+  S.inLayerRender = true;
+  try { renderLayerNow(); } finally { S.inLayerRender = false; }
+}
+function renderLayerNow() {
+  const L = S.layer; if (!L) { $('#layer').innerHTML = ''; return; }
+  const fn = { hp: layerHP, item: layerItem, note: layerNote, short: layerShort, long: layerLong, level: layerLevel, undo: layerUndo, msg: layerMsg, importConfirm: layerImport, weapon: layerWeapon, mastery: layerMastery, style: layerStyle, ledgerAdd: layerLedgerAdd, ledgerEdit: layerLedgerEdit }[L.type];
+  const body = fn(L);
+  const prevScroll = $('#layer .sheet') ? $('#layer .sheet').scrollTop : 0;
+  const active = document.activeElement;
+  const activeId = active && active.id && $('#layer').contains(active) ? active.id : null;
+  const caret = activeId && active.selectionStart != null ? active.selectionStart : null;
+  $('#layer').innerHTML = `<div class="ov" data-act="ovClose"><div class="sheet${L._shown ? '' : ' anim'}" role="dialog" aria-modal="true" aria-label="${esc(body.title)}"><div class="sh-hd"><h3>${body.title}</h3><button class="btn sm ghost" data-act="close">Close</button></div>${body.html}</div></div>`;
+  L._shown = true;
+  const sh = $('#layer .sheet'); if (sh) sh.scrollTop = prevScroll;
+  if (activeId) { const el = document.getElementById(activeId); if (el) { el.focus(); if (caret != null && el.setSelectionRange) try { el.setSelectionRange(caret, caret); } catch (e) {} } }
+  else if (body.focus) { const el = document.getElementById(body.focus); if (el) el.focus(); }
+}
+function layerMsg(L) { return { title: L.title, html: `<p>${L.text}</p><button class="btn pri full" data-act="close">OK</button>` }; }
+function layerHP(L) {
+  const titles = { dmg: 'Take damage', heal: 'Heal', temp: 'Temporary HP' };
+  const c = S.c;
+  let extra = '';
+  if (L.mode === 'dmg') extra = `<p class="small muted">Temp HP (${c.temp}) absorbs damage first.</p>` + (c.hp <= 0 ? `<div class="chips"><button class="chip ${L.crit ? 'on' : ''}" data-act="hpCrit" aria-pressed="${!!L.crit}">From a critical hit (2 failures)</button></div><p class="small muted">At 0 HP any damage is a failed death save. Damage equal to his HP maximum kills him outright.</p>` : '');
+  if (L.mode === 'temp') extra = '<p class="small muted">Temp HP don\'t stack: you keep whichever is higher.</p>';
+  return {
+    title: titles[L.mode], focus: 'hpAmt',
+    html: `<label class="f">Amount<input class="in die" id="hpAmt" inputmode="numeric" value="${esc(L.v || '')}" style="width:100%"></label>${extra}
+      <button class="btn ${L.mode === 'dmg' ? 'hot' : 'pri'} full" data-act="hpApply">${L.mode === 'dmg' ? 'Apply damage' : L.mode === 'heal' ? 'Apply healing' : 'Set temp HP'}</button>`
+  };
+}
+function layerItem(L) {
+  const it = L.id ? S.c.inventory.find(i => i.id === L.id) : null;
+  const f = L.form || (L.form = { name: it ? it.name : '', qty: it ? String(it.qty) : '1', note: it ? it.note || '' : '' });
+  return {
+    title: it ? 'Edit item' : 'Add item', focus: 'itName',
+    html: `<label class="f">Name<input class="in" id="itName" data-f="name" value="${esc(f.name)}"></label>
+      <label class="f">Quantity<input class="in" id="itQty" data-f="qty" inputmode="numeric" value="${esc(f.qty)}"></label>
+      <label class="f">Note<input class="in" id="itNote" data-f="note" value="${esc(f.note)}"></label>
+      <button class="btn pri full" data-act="itemSave" ${f.name.trim() ? '' : 'disabled'}>Save</button>
+      ${it ? `<button class="btn danger full" data-act="itemDel">${L.confirm ? 'Tap again to remove' : 'Remove item'}</button>` : ''}`
+  };
+}
+function layerNote(L) {
+  const n = L.id ? allNotes().find(x => x.id === L.id) : null;
+  const f = L.form || (L.form = { title: n ? n.title || '' : '', tag: n ? n.tag || 'NPC' : 'NPC', body: n ? n.body || '' : '' });
+  return {
+    title: n ? 'Edit note' : 'New note', focus: L.id ? null : 'ntTitle',
+    html: `<label class="f">Title<input class="in" id="ntTitle" data-f="title" value="${esc(f.title)}"></label>
+      <label class="f">Type<select class="in" id="ntTag" data-f="tag">${NOTE_TAGS.map(t => `<option ${f.tag === t ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+      <label class="f">Note<textarea class="in" id="ntBody" data-f="body">${esc(f.body)}</textarea></label>
+      <button class="btn pri full" data-act="noteSave" ${(f.title.trim() || f.body.trim()) && !L.busy ? '' : 'disabled'}>${L.busy ? 'Saving…' : 'Save note'}</button>
+      ${L.err ? `<p class="small" style="font-weight:600">${esc(L.err)}</p>` : ''}
+      ${n ? `<button class="btn danger full" data-act="noteDel">${L.confirm ? 'Tap again to delete' : 'Delete note'}</button>` : ''}`
+  };
+}
+function layerWeapon(L) {
+  const w = L.id ? S.c.weapons.find(x => x.id === L.id) : null;
+  const f = L.form || (L.form = { name: w ? w.name : '', kind: w ? w.kind : 'longsword', bonus: w ? String(w.bonus || 0) : '0', chained: w ? !!w.chained : false });
+  return {
+    title: w ? 'Edit weapon' : 'Add weapon', focus: w ? null : 'wName',
+    html: `<label class="f">Name<input class="in" id="wName" data-f="name" value="${esc(f.name)}" placeholder="e.g. Silvered longsword"></label>
+      <label class="f">Weapon kind (sets dice, properties and mastery)<select class="in" id="wKind" data-f="kind">${WEAPON_ROWS.map(r => `<option value="${r[0]}" ${f.kind === r[0] ? 'selected' : ''}>${r[1]} · ${r[2]}d${r[3]} ${r[4]}</option>`).join('')}</select></label>
+      <label class="f">Magic bonus<select class="in" id="wBonus" data-f="bonus">${[0, 1, 2, 3].map(n => `<option value="${n}" ${String(f.bonus) === String(n) ? 'selected' : ''}>${n ? '+' + n : 'None'}</option>`).join('')}</select></label>
+      <button class="btn pri full" data-act="weaponSave">Save</button>
+      ${w ? `<button class="btn danger full" data-act="weaponDel">${L.confirm ? 'Tap again to remove' : 'Remove weapon'}</button>` : ''}`
+  };
+}
+function layerMastery(L) {
+  const d = D(), c = S.c;
+  const sel = L.sel || (L.sel = c.masteries.slice());
+  const owned = new Set(c.weapons.map(w => w.kind));
+  const kinds = WEAPON_ROWS.map(r => r[0]).sort((a, b) => (owned.has(b) ? 1 : 0) - (owned.has(a) ? 1 : 0));
+  return {
+    title: 'Weapon Mastery',
+    html: `<p class="small muted">Up to ${d.cap} weapon kinds. Rules: change one after each Long Rest. Empty slots are fine.</p><p><b>${sel.length} of ${d.cap}</b> chosen.</p>${kinds.map(k => { const on = sel.includes(k), dis = !on && sel.length >= d.cap; return `<label class="opt ${dis ? 'dis' : ''}"><input type="checkbox" data-act="masToggle" data-id="${k}" ${on ? 'checked' : ''} ${dis ? 'disabled' : ''}><span><b>${WPN[k].n}</b> <span class="tag">${MASTERY[WPN[k].mastery][0]}</span>${owned.has(k) ? ' <span class="tag">carried</span>' : ''}<span class="small muted">${esc(MASTERY[WPN[k].mastery][1])}</span></span></label>`; }).join('')}<button class="btn pri full" data-act="masSave">Save masteries</button>`
+  };
+}
+function layerStyle(L) {
+  const c = S.c, avail = Object.keys(STYLES).filter(s => !c.styles.includes(s));
+  return { title: 'Choose a Fighting Style', html: avail.map(s => `<label class="opt"><input type="radio" name="sty" data-act="styPick" data-id="${s}" ${L.pick === s ? 'checked' : ''}><span><b>${STYLES[s][0]}</b><span class="small muted">${esc(STYLES[s][1])}</span></span></label>`).join('') + `<button class="btn pri full" data-act="stySave" ${L.pick ? '' : 'disabled'}>Take ${L.pick ? STYLES[L.pick][0] : 'this style'}</button>` };
+}
+function layerLedgerAdd(L) {
+  const f = L.form || (L.form = { kind: 'wolf', name: '' });
+  return {
+    title: 'Add a creature',
+    html: `<label class="f">Creature<select class="in" id="ledKind" data-f="kind">${Object.keys(LORE).map(k => `<option value="${k}" ${f.kind === k ? 'selected' : ''}>${LORE[k][0]}</option>`).join('')}<option value="" ${f.kind === '' ? 'selected' : ''}>Something else…</option></select></label>
+      ${f.kind === '' ? `<label class="f">Name<input class="in" id="ledName" data-f="name" value="${esc(f.name)}" placeholder="e.g. Barovian bandit"></label>` : ''}
+      <button class="btn pri full" data-act="ledgerSave">Add with its first knot</button>`
+  };
+}
+function layerLedgerEdit(L) {
+  const e = S.c.ledger.find(x => x.id === L.id);
+  const f = L.form || (L.form = { notes: e ? e.notes || '' : '' });
+  return {
+    title: 'Notes: ' + esc(e ? (e.name || (LORE[e.kind] || ['?'])[0]) : ''),
+    focus: 'ledNotes',
+    html: `<label class="f">What worked, weaknesses, where he met it<textarea class="in" id="ledNotes" data-f="notes">${esc(f.notes)}</textarea></label><button class="btn pri full" data-act="ledgerNotesSave">Save</button><button class="btn danger full" data-act="ledgerDel">${L.confirm ? 'Tap again to remove this creature' : 'Remove creature'}</button>`
+  };
+}
+function layerShort(L) {
+  const d = D(), c = S.c, left = d.L - c.hdSpent;
+  const n = L.n || 0;
+  let h = `<p>He regains one use of Second Wind${d.surge ? ' and Action Surge' : ''}. He can also spend Hit Dice (d10 + ${d.m.con} CON each) to heal.</p>
+    <div class="spread"><span>Hit Dice to spend <span class="small muted">(${left} left)</span></span><div class="stepper"><button class="btn" data-act="srN" data-d="-1">−</button><b>${n}</b><button class="btn" data-act="srN" data-d="1">+</button></div></div>`;
+  if (n > 0) h += `<label class="f">Total rolled on ${n}d10<input class="in die" id="srRoll" inputmode="numeric" value="${esc(L.roll || '')}" style="width:100%"></label>`;
+  const r = parseInt(L.roll, 10);
+  const okRoll = n > 0 && r >= n && r <= 10 * n;
+  const heal = okRoll ? Math.max(n, r + n * d.m.con) : 0;
+  if (n > 0 && L.roll && !okRoll) h += `<p class="small" style="font-weight:600">${n}d10 can only total ${n} to ${10 * n}.</p>`;
+  if (heal) h += `<p class="breakdown">${r} rolled + ${n * d.m.con} CON = <b>${heal} HP</b></p>`;
+  h += `<button class="btn pri full" data-act="srDo" ${n > 0 && !heal ? 'disabled' : ''}>Finish Short Rest${heal ? ' (+' + heal + ' HP)' : ''}</button>`;
+  return { title: 'Short Rest', html: h };
+}
+function layerLong() {
+  return { title: 'Long Rest', html: `<p>Restores HP, all Hit Dice, every Second Wind use, Action Surge, Indomitable and Heroic Inspiration, clears temp HP, and lowers Exhaustion by 1.</p><button class="btn pri full" data-act="lrDo">Finish Long Rest</button>` };
+}
+function layerImport(L) {
+  const b = L.data;
+  return { title: 'Restore backup?', html: `<p>Replace Kazimír as he is now (level ${S.c ? S.c.level : '?'}) with the backup: level ${b.level}${b.updated ? ', saved ' + new Date(b.updated).toLocaleString() : ''}.</p><p class="small muted">You can tap Undo afterwards if it was the wrong file.</p><button class="btn pri full" data-act="importDo">Restore this backup</button>` };
+}
+function layerUndo() {
+  const h = S.c.history[S.c.history.length - 1];
+  return { title: 'Undo level-up', html: `<p>Return Kazimír to level ${h.level} with the choices he had before. Current HP and trackers stay as they are (HP is capped at the new maximum).</p><button class="btn danger full" data-act="undoDo">Undo to level ${h.level}</button>` };
+}
+
+/* ---------------- Roll helper ---------------- */
+function rollCatalog(d) {
+  const c = S.c, list = [];
+  const pen = d.exh ? [{ t: 'Exhaustion', v: -2 * d.exh }] : [];
+  const d20 = (k, g, n, mods, extra) => list.push(Object.assign({ k, g, n, kind: 'd20', mods: mods.concat(pen) }, extra || {}));
+  const dmg = (k, g, n, extra) => list.push(Object.assign({ k, g, n, kind: 'dmg' }, extra));
+  c.weapons.forEach(w => {
+    const st = weaponStats(w, d);
+    const mods = [{ t: st.abil.toUpperCase(), v: d.m[st.abil] }, { t: 'Prof.', v: d.pb }];
+    if (w.bonus) mods.push({ t: 'Magic', v: w.bonus });
+    if (st.ranged && st.k.ranged && hasStyle('archery')) mods.push({ t: 'Archery', v: 2 });
+    d20('atk:' + w.id, 'Attacks', w.name + ': attack', mods, { weapon: w.id, note: d.attacks > 1 ? `Attack action: ${d.attacks} attacks.` : '' });
+    if (st.mastery === 'cleave') d20('cleave:' + w.id, 'Attacks', w.name + ': Cleave attack', mods, { weapon: w.id, cleave: true, note: 'Second creature within 5 ft of the first. Once per turn. Damage without his Strength bonus.' });
+    dmg('dmg:' + w.id, 'Damage', w.name + ': damage', { weapon: w.id });
+  });
+  d20('atk:unarmed', 'Attacks', 'Unarmed Strike: attack', [{ t: 'STR', v: d.m.str }, { t: 'Prof.', v: d.pb }]);
+  dmg('dmg:unarmed', 'Damage', 'Unarmed Strike: damage', { unarmed: true });
+  dmg('dmg:holy', 'Damage', `Holy Water (DC ${d.holyDC} Dex)`, { holy: true });
+  dmg('dmg:other', 'Damage', 'Other damage (enter dice total)', { other: true });
+  dmg('secondWind', 'Healing', 'Second Wind', { sw: true });
+  d20('init', 'Common', 'Initiative', [{ t: 'Initiative', v: d.init }], { adv: d.initAdv, note: d.initAdv ? 'Remarkable Athlete: roll with Advantage.' : '' });
+  d20('death', 'Common', 'Death saving throw', [], { death: true, adv: d.L >= 18 || hasFeat('durable'), note: d.L >= 18 ? 'Survivor: Advantage, and 18–20 counts as a 20.' : hasFeat('durable') ? 'Durable: roll with Advantage.' : '' });
+  AB.forEach(a => d20('save-' + a, 'Saving throws', ABN[a] + ' save', [{ t: ABN[a].slice(0, 3).toUpperCase(), v: d.m[a] }].concat(d.save(a).p ? [{ t: 'Prof.', v: d.pb }] : []), { save: true }));
+  AB.forEach(a => d20('check-' + a, 'Ability checks', ABN[a] + ' check', [{ t: ABN[a].slice(0, 3).toUpperCase(), v: d.m[a] }], { check: true }));
+  SKILLS.forEach(sk => { const s = d.skill(sk[0]); d20('skill-' + sk[0], 'Skills', sk[1], [{ t: sk[2].toUpperCase(), v: d.m[sk[2]] }].concat(s.e ? [{ t: 'Expertise', v: 2 * d.pb }] : s.p ? [{ t: 'Prof.', v: d.pb }] : []), { check: true, adv: sk[0] === 'athletics' && d.L >= 3, dis: sk[0] === 'stealth' && d.armor[3], note: sk[0] === 'athletics' && d.L >= 3 ? 'Remarkable Athlete: Advantage.' : sk[0] === 'stealth' && d.armor[3] ? 'His armor gives Disadvantage on Stealth.' : '' }); });
+  return list;
+}
+function condReminders(entry) {
+  const a = S.c.conditions || [], out = [];
+  const isAtk = entry.g === 'Attacks', isCheck = entry.check || entry.k === 'init';
+  if (isAtk && a.includes('poisoned')) out.push('Poisoned: Disadvantage');
+  if ((isAtk || isCheck) && a.includes('frightened')) out.push('Frightened: Disadvantage while the source is in sight');
+  if (isCheck && a.includes('poisoned')) out.push('Poisoned: Disadvantage');
+  if (isAtk && a.includes('prone')) out.push('Prone: Disadvantage');
+  if (isAtk && a.includes('blinded')) out.push('Blinded: Disadvantage');
+  if (isAtk && a.includes('restrained')) out.push('Restrained: Disadvantage');
+  if (entry.k === 'save-dex' && a.includes('restrained')) out.push('Restrained: Disadvantage on Dex saves');
+  if (isAtk && a.includes('invisible')) out.push('Invisible: Advantage');
+  if ((entry.k === 'save-str' || entry.k === 'save-dex') && (a.includes('paralyzed') || a.includes('stunned') || a.includes('unconscious'))) out.push('Automatically fail this save');
+  return out;
+}
+function resetRoll(L, k) { L.k = k; S.lastRoll = k; L.d1 = ''; L.d2 = ''; L.vals = {}; L.vals2 = {}; L.opts = null; L.mode = null; L.blessV = ''; L.rerolled = false; L.tm = false; L.tmV = ''; L.indomB = 0; }
+function bonusRow(L, withBless) {
+  let h = '<div class="bonus-row">';
+  if (withBless) h += `<button class="chip ${L.bless ? 'on' : ''}" data-act="rollBless" aria-pressed="${!!L.bless}">Bless +1d4</button>`;
+  if (withBless && L.bless) h += `<label class="f inline">d4<input class="in die sm" id="blessV" inputmode="numeric" value="${esc(L.blessV || '')}"></label>`;
+  h += `<label class="f inline">Other bonus<input class="in die sm" id="bonusV" inputmode="text" placeholder="0" value="${esc(L.bonusV || '')}"></label></div>`;
+  return h;
+}
+function extras(L, withBless) {
+  const out = [];
+  if (withBless && L.bless) { const b = parseInt(L.blessV, 10); out.push({ t: 'Bless', v: b >= 1 && b <= 4 ? b : NaN }); }
+  const o = parseInt(L.bonusV, 10); if (!isNaN(o) && o !== 0) out.push({ t: 'Bonus', v: o });
+  return out;
+}
+function quickList(d) {
+  const q = [];
+  S.c.weapons.slice(0, 2).forEach(w => { const short = w.name.split(' ').slice(-1)[0]; q.push(['atk:' + w.id, short + ' hit'], ['dmg:' + w.id, short + ' dmg']); });
+  q.push(['secondWind', 'Second Wind'], ['init', 'Initiative'], ['skill-perception', 'Perception'], ['death', 'Death save']);
+  return q;
+}
+// Damage groups for a damage entry
+function dmgSpec(entry, L, d) {
+  const o = L.opts;
+  if (entry.weapon) {
+    const w = S.c.weapons.find(x => x.id === entry.weapon); const st = weaponStats(w, d);
+    const sides = st.k.versatile && o.twoHand ? st.k.die + 2 : st.k.die;
+    const gwf = st.gwf && (st.k.two || (st.k.versatile && o.twoHand));
+    const groups = [{ id: 'w', n: `${st.k.n}`, count: st.k.count * (o.crit ? 2 : 1), die: sides, type: st.k.type, gwf, savage: hasFeat('savageAttacker') }];
+    let flat = [];
+    const abilMod = d.m[st.abil];
+    if (!o.cleave || abilMod < 0) flat.push({ t: st.abil.toUpperCase(), v: abilMod });
+    if (w.bonus) flat.push({ t: 'Magic', v: w.bonus });
+    if (w.chained && st.k.thrown && hasStyle('thrown')) flat.push({ t: 'Thrown Weapon Fighting', v: 2 });
+    if (o.gwm) flat.push({ t: 'Great Weapon Master', v: d.pb });
+    return { groups, flat, w, st };
+  }
+  if (entry.unarmed) {
+    if (hasStyle('unarmed')) return { groups: [{ id: 'w', n: 'Unarmed', count: o.crit ? 2 : 1, die: o.twoHand ? 8 : 6, type: 'Bludgeoning' }], flat: [{ t: 'STR', v: d.m.str }] };
+    return { groups: [], flat: [{ t: 'Base', v: 1 }, { t: 'STR', v: d.m.str }] };
+  }
+  if (entry.holy) return { groups: [{ id: 'w', n: 'Holy Water', count: 2, die: 8, type: 'Radiant' }], flat: [] };
+  if (entry.sw) return { groups: [{ id: 'w', n: 'Second Wind', count: 1, die: 10, type: 'Healing' }], flat: [{ t: 'Fighter level', v: d.L }], heal: true };
+  return { groups: [{ id: 'x', n: 'Dice total', count: 1, die: 0, type: '' }], flat: [] };
+}
+function layerRoll(L) {
+  const d = D(), c = S.c;
+  const cat = rollCatalog(d);
+  const entry = cat.find(x => x.k === L.k) || cat[0];
+  L.k = entry.k;
+  const groups = {};
+  cat.forEach(x => { (groups[x.g] = groups[x.g] || []).push(x); });
+  let h = `<div class="chips">${quickList(d).filter(q => cat.some(x => x.k === q[0])).map(q => `<button class="chip ${q[0] === entry.k ? 'on' : ''}" data-act="rollPick" data-k="${q[0]}">${esc(q[1])}</button>`).join('')}</div>`;
+  h += `<label class="f">Or pick anything<select class="in" id="rollKind">${Object.keys(groups).map(g => `<optgroup label="${g}">${groups[g].map(x => `<option value="${x.k}" ${x.k === entry.k ? 'selected' : ''}>${esc(x.n)}</option>`).join('')}</optgroup>`).join('')}</select></label>`;
+  const heroicBtn = c.heroic ? `<button class="btn full" data-act="heroicReroll">Reroll with Heroic Inspiration</button>` : '';
+  if (entry.kind === 'd20') {
+    const mode = L.mode || (entry.adv ? 'adv' : entry.dis ? 'dis' : 'norm');
+    const rem = condReminders(entry);
+    h += `<div class="spread"><span class="lbl">Roll</span><div class="seg" role="group" aria-label="Advantage">${[['dis', 'Disadv.'], ['norm', 'Normal'], ['adv', 'Adv.']].map(m => `<button class="${mode === m[0] ? 'on' : ''}" data-act="rollMode" data-m="${m[0]}">${m[1]}</button>`).join('')}</div></div>`;
+    if (rem.length) h += `<p class="small" style="font-weight:600">${rem.map(esc).join(' · ')}</p>`;
+    if (entry.note) h += `<p class="small muted">${esc(entry.note)}</p>`;
+    if (L.rerolled) h += '<p class="small" style="font-weight:600">Heroic Inspiration spent: enter the new roll.</p>';
+    if (L.indomB) h += `<p class="small" style="font-weight:600">Indomitable: enter the reroll; +${L.indomB} is added.</p>`;
+    h += `<div class="row"><label class="f">d20<input class="in die" id="d1" inputmode="numeric" value="${esc(L.d1 || '')}"></label>${mode !== 'norm' ? `<label class="f">2nd d20<input class="in die" id="d2" inputmode="numeric" value="${esc(L.d2 || '')}"></label>` : ''}</div>`;
+    if (!entry.death) h += bonusRow(L, true);
+    const a = parseInt(L.d1, 10), b = parseInt(L.d2, 10);
+    let die = null;
+    if (mode === 'norm' && a >= 1) die = a;
+    if (mode !== 'norm' && a >= 1 && b >= 1) die = mode === 'adv' ? Math.max(a, b) : Math.min(a, b);
+    const ex = entry.death ? [] : extras(L, true);
+    if (L.indomB) ex.push({ t: 'Indomitable', v: L.indomB });
+    const mods = entry.mods.concat(ex);
+    const exReady = ex.every(m => !isNaN(m.v));
+    const modSum = mods.reduce((s2, m) => s2 + (isNaN(m.v) ? 0 : m.v), 0);
+    h += `<p class="breakdown">${entry.death && !mods.length ? 'Death saves add nothing.' : 'Add: ' + (mods.length ? mods.map(m => `${m.t} ${isNaN(m.v) ? '?' : sg(m.v)}`).join(', ') + ` = <b>${sg(modSum)}</b>` : 'nothing')}</p>`;
+    if (die != null && die >= 1 && die <= 20 && exReady) {
+      let total = die + modSum;
+      const isAtk = entry.g === 'Attacks';
+      const crit = isAtk && die >= d.crit;
+      let cls = '', note = '';
+      if (crit) { cls = 'crit'; note = die === 20 ? 'Natural 20: Critical Hit!' : `${die}: Critical Hit (Champion)!`; }
+      else if (die === 20) { cls = 'crit'; note = 'Natural 20!'; }
+      if (die === 1) { cls = 'fail'; note = isAtk ? 'Natural 1: automatic miss.' : 'Natural 1.'; }
+      if (entry.death) {
+        const eff = d.L >= 18 && die >= 18 ? 20 : die;
+        note = eff === 20 ? (die === 20 ? 'Natural 20: you regain 1 HP!' : `${die} counts as a 20 (Survivor): you regain 1 HP!`) : die === 1 ? 'Natural 1: two failures.' : total >= 10 ? 'Success.' : 'Failure.';
+        h += `<div class="result ${cls}"><span class="lbl">Result</span><span class="total">${total}</span>${mods.length ? `<p class="breakdown">d20 ${die} ${mods.map(m => `${m.v >= 0 ? '+' : '−'} ${Math.abs(m.v)} ${m.t}`).join(' ')}</p>` : ''}<p>${note}</p></div><button class="btn pri full" data-act="deathApply" data-r="${eff}" data-t="${total}">Mark it on the tracker</button>`;
+      } else {
+        const tmv = parseInt(L.tmV, 10);
+        if (L.tm && tmv >= 1 && tmv <= 10) total += tmv;
+        h += `<div class="result ${cls}"><span class="lbl">Total</span><span class="total">${total}</span><p class="breakdown">d20 ${die} ${mods.map(m => `${m.v >= 0 ? '+' : '−'} ${Math.abs(m.v)} ${m.t}`).join(' ')}${L.tm && tmv >= 1 && tmv <= 10 ? ` + ${tmv} Tactical Mind` : ''}</p>${note ? `<p><b>${note}</b></p>` : ''}</div>`;
+        if (isAtk && entry.k !== 'atk:unarmed' && die !== 1) h += `<button class="btn pri full" data-act="toDamage" data-crit="${crit ? 1 : 0}">${crit ? 'Roll critical damage' : 'It hits: roll damage'}</button>`;
+        if (entry.k === 'atk:unarmed' && die !== 1) h += `<button class="btn pri full" data-act="toDamage" data-crit="${crit ? 1 : 0}">It hits: damage</button>`;
+        if (isAtk && !entry.cleave && entry.weapon && weaponStats(c.weapons.find(x => x.id === entry.weapon), d).mastery === 'cleave' && die !== 1) h += `<button class="btn full" data-act="toCleave" ${c.turn && c.turn.cleave ? 'disabled' : ''}>${c.turn && c.turn.cleave ? 'Cleave already used this turn' : 'It hits: Cleave a second enemy'}</button>`;
+        if (isAtk && d.L >= 13) h += '<p class="small muted">Missed? Studied Attacks: Advantage on your next attack against that creature before the end of your next turn.</p>';
+        if (entry.check && d.sw - c.uses.sw > 0 && !L.tmDone) {
+          if (!L.tm) h += `<button class="btn full" data-act="tmOn">Failed? Tactical Mind: add 1d10</button>`;
+          else h += `<label class="f">Tactical Mind d10<input class="in die" id="tmV" inputmode="numeric" value="${esc(L.tmV || '')}"></label>${tmv >= 1 && tmv <= 10 ? `<div class="grid2"><button class="btn pri full" data-act="tmSpend">Now it succeeds: spend Second Wind</button><button class="btn full" data-act="tmKeep">Still failed: keep the use</button></div>` : ''}`;
+        }
+        if (entry.save && d.indom - c.uses.indom > 0 && !L.indomB) h += `<button class="btn full" data-act="indomOn">Failed? Indomitable: reroll +${d.L}</button>`;
+        if (!L.rerolled) h += heroicBtn;
+      }
+    }
+  } else {
+    const o = L.opts || (L.opts = { twoHand: true });
+    const spec = dmgSpec(entry, L, d);
+    const toggles = [];
+    if (spec.st && spec.st.k.versatile) toggles.push(['twoHand', 'Two hands']);
+    if (entry.unarmed && hasStyle('unarmed')) toggles.push(['twoHand', 'No weapon or shield (d8)']);
+    if (entry.weapon || entry.unarmed) toggles.push(['crit', 'Critical hit']);
+    if (spec.st && !spec.st.ranged) toggles.push(['cleave', 'Cleave hit (no STR)']);
+    if (spec.st && spec.st.k.heavy && hasFeat('greatWeaponMaster')) toggles.push(['gwm', `Great Weapon Master +${d.pb}`]);
+    if (toggles.length) h += `<div class="chips">${toggles.filter(t => t[0] !== 'cleave' || spec.st.mastery === 'cleave' || o.cleave).map(t => `<button class="chip ${o[t[0]] ? 'on' : ''}" data-act="rollOpt" data-o="${t[0]}" aria-pressed="${!!o[t[0]]}">${t[1]}</button>`).join('')}</div>`;
+    if (spec.groups.some(g => g.gwf)) h += '<p class="small muted">Great Weapon Fighting: any 1 or 2 counts as a 3. Enter the real dice; the app adjusts them.</p>';
+    if (L.rerolled) h += '<p class="small" style="font-weight:600">Heroic Inspiration spent: enter the new dice.</p>';
+    const vals = L.vals || (L.vals = {}), vals2 = L.vals2 || (L.vals2 = {});
+    const adj = (g, v) => g.gwf && v >= 1 && v <= 2 ? 3 : v;
+    let ready = true, diceTotal = 0, parts = [];
+    spec.groups.forEach(g => {
+      if (g.die === 0) {
+        h += `<label class="f">${esc(g.n)}<input class="in die" id="dv-${g.id}-0" data-dv="${g.id}:0" inputmode="numeric" placeholder="sum" value="${esc(vals[g.id + ':0'] || '')}"></label>`;
+        const v = parseInt(vals[g.id + ':0'], 10); if (isNaN(v)) ready = false; else { diceTotal += v; parts.push(`${v}`); }
+        return;
+      }
+      h += `<div><span class="small"><b>${g.count}d${g.die}</b> ${esc(g.n)} <span class="muted">${esc(g.type)}</span></span><div class="row" style="margin-top:4px">`;
+      for (let i = 0; i < g.count; i++) h += `<input class="in die sm" id="dv-${g.id}-${i}" data-dv="${g.id}:${i}" inputmode="numeric" aria-label="d${g.die} number ${i + 1}" value="${esc(vals[g.id + ':' + i] || '')}">`;
+      h += '</div></div>';
+      const r1 = []; for (let i = 0; i < g.count; i++) { const v = parseInt(vals[g.id + ':' + i], 10); if (!(v >= 1 && v <= g.die)) ready = false; r1.push(v); }
+      let sum1 = r1.reduce((s2, v) => s2 + adj(g, v), 0);
+      let use = r1, sum = sum1, label = '';
+      if (g.savage) {
+        h += `<button class="chip ${L.savage ? 'on' : ''}" data-act="savageToggle" aria-pressed="${!!L.savage}" style="margin-top:6px">Savage Attacker: roll the dice again${c.turn && c.turn.savage && !L.savage ? ' (used this turn)' : ''}</button>`;
+        if (L.savage) {
+          h += `<div class="row" style="margin-top:4px">`;
+          for (let i = 0; i < g.count; i++) h += `<input class="in die sm" id="dv2-${g.id}-${i}" data-dv2="${g.id}:${i}" inputmode="numeric" aria-label="Second roll d${g.die} number ${i + 1}" value="${esc(vals2[g.id + ':' + i] || '')}">`;
+          h += '</div>';
+          const r2 = []; let ok2 = true; for (let i = 0; i < g.count; i++) { const v = parseInt(vals2[g.id + ':' + i], 10); if (!(v >= 1 && v <= g.die)) ok2 = false; r2.push(v); }
+          if (ok2) { const sum2 = r2.reduce((s2, v) => s2 + adj(g, v), 0); if (sum2 > sum1) { use = r2; sum = sum2; label = ' (second roll)'; } else label = ' (first roll)'; }
+        }
+      }
+      diceTotal += isNaN(sum) ? 0 : sum;
+      parts.push(use.map(v => (g.gwf && v >= 1 && v <= 2) ? `${v}→3` : `${v}`).join(' + ') + ' ' + g.type + label);
+    });
+    h += bonusRow(L, false);
+    const flat = spec.flat.concat(extras(L, false));
+    const flatSum = flat.reduce((s2, m) => s2 + m.v, 0);
+    h += `<p class="breakdown">Add: ${flat.length ? flat.map(m => `${m.t} ${sg(m.v)}`).join(', ') : 'nothing'}${o.crit ? ' (only dice double on a crit)' : ''}</p>`;
+    if (ready) {
+      const total = Math.max(spec.heal ? 1 : 0, diceTotal + flatSum);
+      h += `<div class="result"><span class="lbl">${spec.heal ? 'Healing' : 'Total damage'}</span><span class="total">${total}</span><p class="breakdown">${parts.join(' + ')}${flat.map(m => ` ${m.v >= 0 ? '+' : '−'} ${Math.abs(m.v)} ${m.t}`).join('')}</p></div>`;
+      if (entry.sw) h += d.sw - c.uses.sw > 0 ? `<button class="btn pri full" data-act="swHeal" data-v="${total}">Heal Kazimír by ${total} (uses 1 Second Wind)</button>` : '<p class="small" style="font-weight:600">No Second Wind uses left.</p>';
+      if (spec.st && spec.st.mastery && !o.cleave) h += `<p class="small muted"><b>${MASTERY[spec.st.mastery][0]}:</b> ${esc(MASTERY[spec.st.mastery][1])}</p>`;
+      if (spec.st && spec.st.mastery === 'cleave' && !o.cleave && !(c.turn && c.turn.cleave)) h += `<button class="btn full" data-act="toCleave">Cleave a second enemy</button>`;
+      if (o.crit && d.L >= 3) h += '<p class="small muted">Remarkable Athlete: after this crit he can move up to half his Speed without provoking Opportunity Attacks.</p>';
+      if (o.crit && hasFeat('greatWeaponMaster')) h += '<p class="small muted">Great Weapon Master (Hew): one more attack as a Bonus Action.</p>';
+      if (!L.rerolled && !entry.sw) h += heroicBtn;
+    }
+  }
+  return { title: 'Roll helper', html: h };
+}
+function viewRoll() {
+  if (!S.roll) { S.roll = { type: 'roll' }; resetRoll(S.roll, S.lastRoll || (S.c.weapons[0] ? 'atk:' + S.c.weapons[0].id : 'init')); }
+  const b = layerRoll(S.roll);
+  return `<div class="stack"><div class="card"><h2>Roll helper</h2><p class="small muted" style="margin-bottom:8px">Pick what you are rolling, type in your physical dice, and it adds the right numbers.</p><div class="stack">${b.html}</div></div></div>`;
+}
+function openRoll(k, extra) { S.roll = { type: 'roll' }; resetRoll(S.roll, k || S.lastRoll || 'init'); Object.assign(S.roll, extra || {}); closeLayer(); goTab('roll'); }
+function rr() { render(); }
+
+/* ---------------- Level-up wizard ---------------- */
+function featPre(f) {
+  const pre = f.pre, c = S.c;
+  if (/13\+$/.test(pre)) { const abs = pre.replace(' 13+', '').split(/, | or /).map(x => x.toLowerCase()); return abs.some(a => (c.abilities[a] || 0) >= 13) ? '' : 'needs ' + pre; }
+  if (pre === 'Spellcasting') return 'needs spellcasting';
+  return ''; // Fighters have training with all armor and shields
+}
+function abOptions(list, sel, cap) {
+  const c = S.c;
+  return list.map(a => `<option value="${a}" ${sel === a ? 'selected' : ''} ${c.abilities[a] >= cap ? 'disabled' : ''}>${ABN[a]} (${c.abilities[a]})</option>`).join('');
+}
+function startWizard() {
+  const c = S.c, L = c.level + 1;
+  const steps = ['overview', 'hp'];
+  if (ASI_LEVELS.includes(L)) steps.push('asi');
+  if (L === 7) steps.push('style');
+  if (masteryCap(L) > masteryCap(L - 1)) steps.push('mastery');
+  if (L === 19) steps.push('boon');
+  steps.push('confirm');
+  openLayer({ type: 'level', L, steps, i: 0, w: { hpMode: 'roll', hpRoll: '', asiMode: 'asi', asiA: 'str', asiB: '', asiPlus2: c.abilities.str <= 18, feat: '', featAb: '', featSkill: '', featExp: '', featSpell: '', style: '', styleLater: false, mastery: '', boon: '', boonAb: 'str' } });
+}
+function wizValid(L) {
+  const w = L.w, c = S.c, step = L.steps[L.i];
+  if (step === 'hp') { if (w.hpMode === 'roll') { const r = parseInt(w.hpRoll, 10); return r >= 1 && r <= 10; } return true; }
+  if (step === 'asi') {
+    if (w.asiMode === 'asi') return w.asiPlus2 ? c.abilities[w.asiA] <= 18 : (w.asiA && w.asiB && w.asiA !== w.asiB && c.abilities[w.asiA] < 20 && c.abilities[w.asiB] < 20);
+    if (!w.feat) return false;
+    if (STYLES[w.feat]) return true;
+    if (!w.featAb || featPre(GF[w.feat])) return false;
+    if (w.feat === 'skillExpert' && (!w.featSkill || !w.featExp)) return false;
+    if (SKILL_FEATS[w.feat] && !w.featSkill) return false;
+    if ((w.feat === 'feyTouched' || w.feat === 'shadowTouched') && !w.featSpell.trim()) return false;
+    if (w.feat === 'weaponMaster' && !w.featSkill) return true;
+    return true;
+  }
+  if (step === 'style') return !!w.style || w.styleLater;
+  if (step === 'boon') return !!w.boon && !!w.boonAb;
+  return true;
+}
+function gainsAt(lvl) {
+  const g = [];
+  FEATURES.filter(f => f[0] === lvl && f[1] !== 'Epic Boon').forEach(f => g.push(`${f[1]}: ${f[2]}`));
+  if (ASI_LEVELS.includes(lvl)) g.push('Ability Score Improvement or a feat');
+  if (lvl === 19) g.push('Epic Boon feat');
+  if (swUses(lvl) > swUses(lvl - 1)) g.push(`Second Wind: ${swUses(lvl)} uses`);
+  if (masteryCap(lvl) > masteryCap(lvl - 1)) g.push(`Weapon Mastery: ${masteryCap(lvl)} slots (fill now or leave open)`);
+  if ([5, 9, 13, 17].includes(lvl)) g.push(`Proficiency Bonus +${Math.ceil(lvl / 4) + 1}`);
+  if (lvl === 17) g.push('Action Surge: 2 uses (one per turn)');
+  if (lvl === 13 || lvl === 17) g.push(`Indomitable: ${indomUses(lvl)} uses`);
+  return g;
+}
+function layerLevel(L) {
+  const d = D(), c = S.c, w = L.w, lvl = L.L, step = L.steps[L.i];
+  let h = `<div class="wiz-steps">${L.steps.map((s, i) => `<i class="${i <= L.i ? 'on' : ''}"></i>`).join('')}</div>`;
+  if (step === 'overview') h += `<p>Kazimír goes from level ${c.level} to <b>level ${lvl}</b>. He gains:</p><ul>${gainsAt(lvl).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  if (step === 'hp') {
+    h += `<p>Hit Points go up by a d10 roll (or the average, 6) plus CON ${sg(d.m.con)}${hasFeat('tough') ? ' plus 2 (Tough)' : ''}.</p>
+      <div class="seg" role="group" aria-label="HP method"><button class="${w.hpMode === 'roll' ? 'on' : ''}" data-act="w" data-k="hpMode" data-v="roll">I rolled</button><button class="${w.hpMode === 'avg' ? 'on' : ''}" data-act="w" data-k="hpMode" data-v="avg">Take 6</button></div>`;
+    if (w.hpMode === 'roll') h += `<label class="f">Your d10 roll<input class="in die" id="wHp" data-wk="hpRoll" inputmode="numeric" value="${esc(w.hpRoll)}"></label>`;
+    const base = w.hpMode === 'avg' ? 6 : parseInt(w.hpRoll, 10);
+    if (base >= 1 && base <= 10) h += `<p class="breakdown">+${base + d.m.con + (hasFeat('tough') ? 2 : 0)} HP this level</p>`;
+  }
+  if (step === 'asi') {
+    h += `<div class="seg" role="group" aria-label="ASI or feat"><button class="${w.asiMode === 'asi' ? 'on' : ''}" data-act="w" data-k="asiMode" data-v="asi">Ability scores</button><button class="${w.asiMode === 'feat' ? 'on' : ''}" data-act="w" data-k="asiMode" data-v="feat">A feat</button></div>`;
+    if (w.asiMode === 'asi') {
+      h += `<div class="seg" role="group"><button class="${w.asiPlus2 ? 'on' : ''}" data-act="w" data-k="asiPlus2" data-v="1">+2 to one</button><button class="${!w.asiPlus2 ? 'on' : ''}" data-act="w" data-k="asiPlus2" data-v="0">+1 to two</button></div>
+        <label class="f">${w.asiPlus2 ? '+2 to' : 'First +1'}<select class="in" id="wAsiA" data-wk="asiA">${abOptions(AB, w.asiA, w.asiPlus2 ? 19 : 20)}</select></label>`;
+      if (!w.asiPlus2) h += `<label class="f">Second +1<select class="in" id="wAsiB" data-wk="asiB"><option value="">Choose</option>${abOptions(AB.filter(a => a !== w.asiA), w.asiB, 20)}</select></label>`;
+      h += '<p class="small muted">Scores max out at 20. Strength is his attack stat; Constitution adds HP to every level.</p>';
+    } else {
+      const general = GENERAL_FEATS.filter(f => !c.feats.some(x => x.id === f[0]));
+      const styles = Object.keys(STYLES).filter(s => !c.styles.includes(s));
+      h += `<label class="f">Feat<select class="in" id="wFeat" data-wk="feat"><option value="">Choose a feat</option><optgroup label="General feats">${general.map(f => { const why = featPre(GF[f[0]]); return `<option value="${f[0]}" ${w.feat === f[0] ? 'selected' : ''} ${why ? 'disabled' : ''}>${f[1]}${why ? ' (' + why + ')' : ''}</option>`; }).join('')}</optgroup><optgroup label="Fighting Style feats">${styles.map(s => `<option value="${s}" ${w.feat === s ? 'selected' : ''}>${STYLES[s][0]}</option>`).join('')}</optgroup></select></label>`;
+      if (w.feat && STYLES[w.feat]) h += `<div class="card small"><p>${esc(STYLES[w.feat][1])}</p><p class="muted">Fighting Style feats give no ability increase.</p></div>`;
+      else if (w.feat) {
+        const f = GF[w.feat]; const abs = f.ab === 'any' ? AB : f.ab;
+        h += `<div class="card small"><p>${esc(f.s)}</p><p class="muted">Prerequisite: ${esc(f.pre)}</p></div>
+          <label class="f">+1 to<select class="in" id="wFeatAb" data-wk="featAb"><option value="">Choose</option>${abOptions(abs, w.featAb, 20)}</select></label>`;
+        if (w.feat === 'skillExpert') h += `<label class="f">New skill proficiency<select class="in" id="wFeatSkill" data-wk="featSkill"><option value="">Choose</option>${SKILLS.filter(s => !c.skillProf.includes(s[0])).map(s => `<option value="${s[0]}" ${w.featSkill === s[0] ? 'selected' : ''}>${s[1]}</option>`).join('')}</select></label>
+            <label class="f">Expertise in<select class="in" id="wFeatExp" data-wk="featExp"><option value="">Choose</option>${SKILLS.filter(s => (c.skillProf.includes(s[0]) || s[0] === w.featSkill) && !c.expertise.includes(s[0])).map(s => `<option value="${s[0]}" ${w.featExp === s[0] ? 'selected' : ''}>${s[1]}</option>`).join('')}</select></label>`;
+        if (SKILL_FEATS[w.feat]) h += `<label class="f">Skill (proficiency, or Expertise if already proficient)<select class="in" id="wFeatSkill" data-wk="featSkill"><option value="">Choose</option>${SKILL_FEATS[w.feat].map(k => `<option value="${k}" ${w.featSkill === k ? 'selected' : ''}>${SKN[k][1]}${c.skillProf.includes(k) ? ' (Expertise)' : ''}</option>`).join('')}</select></label>`;
+        if (w.feat === 'feyTouched' || w.feat === 'shadowTouched') h += `<label class="f">Its level 1 spell<input class="in" id="wFeatSpell" data-wk="featSpell" value="${esc(w.featSpell)}"></label>`;
+        if (w.feat === 'weaponMaster') h += '<p class="small muted">Weapon Master adds one more Weapon Mastery slot; fill it now or later on the Sheet.</p>';
+        if (w.feat === 'resilient' && w.featAb && c.saveProf.includes(w.featAb)) h += '<p class="small" style="font-weight:600">He\'s already proficient in that save; pick another ability to gain one.</p>';
+      }
+      h += '<p class="small muted">Strong picks for him: Great Weapon Master (more axe damage), Tough is taken, Sentinel, Heavy Armor Master.</p>';
+    }
+  }
+  if (step === 'style') {
+    h += '<p>Champion level 7: <b>Additional Fighting Style</b>. Choose one now, or decide later on the Sheet.</p>';
+    h += Object.keys(STYLES).filter(s => !c.styles.includes(s)).map(s => `<label class="opt"><input type="radio" name="wsty" data-act="w" data-k="style" data-v="${s}" ${w.style === s ? 'checked' : ''}><span><b>${STYLES[s][0]}</b><span class="small muted">${esc(STYLES[s][1])}</span></span></label>`).join('');
+    h += `<label class="opt"><input type="radio" name="wsty" data-act="w" data-k="style" data-v="" ${w.styleLater ? 'checked' : ''} data-later="1"><span><b>Decide later</b><span class="small muted">Keep it open; the Sheet will remind you.</span></span></label>`;
+  }
+  if (step === 'mastery') {
+    const cap = masteryCap(lvl) + (c.extraMastery || 0), owned = new Set(c.weapons.map(x => x.kind));
+    h += `<p>Weapon Mastery goes to <b>${cap} slots</b>. He uses ${c.masteries.length}. You can fill a slot now, or <b>leave it open</b> so he isn't cluttered with weapons he doesn't carry.</p>`;
+    h += `<label class="f">Add a weapon mastery<select class="in" id="wMas" data-wk="mastery"><option value="">Leave the slot open</option>${WEAPON_ROWS.map(r => r[0]).filter(k => !c.masteries.includes(k)).map(k => `<option value="${k}" ${w.mastery === k ? 'selected' : ''}>${WPN[k].n} (${MASTERY[WPN[k].mastery][0]})${owned.has(k) ? ' · carried' : ''}</option>`).join('')}</select></label>`;
+    if (w.mastery) h += `<p class="small muted">${esc(MASTERY[WPN[w.mastery].mastery][1])}</p>`;
+  }
+  if (step === 'boon') {
+    h += `<label class="f">Epic Boon<select class="in" id="wBoon" data-wk="boon"><option value="">Choose</option>${Object.keys(BOONS).filter(b => b !== 'spellRecall').map(b => `<option value="${b}" ${w.boon === b ? 'selected' : ''}>${BOONS[b][0]}</option>`).join('')}</select></label>`;
+    if (w.boon) h += `<p class="small">${esc(BOONS[w.boon][1])}</p>`;
+    h += `<label class="f">+1 to (max 30)<select class="in" id="wBoonAb" data-wk="boonAb">${abOptions(AB, w.boonAb, 30)}</select></label>`;
+  }
+  if (step === 'confirm') {
+    const lines = [];
+    const base = w.hpMode === 'avg' ? 6 : parseInt(w.hpRoll, 10);
+    lines.push(`Hit Points: +${base} (d10) + CON${hasFeat('tough') ? ' + 2 (Tough)' : ''}`);
+    if (L.steps.includes('asi')) lines.push(w.asiMode === 'asi' ? (w.asiPlus2 ? `${ABN[w.asiA]} +2` : `${ABN[w.asiA]} +1, ${ABN[w.asiB]} +1`) : STYLES[w.feat] ? `Fighting Style feat: ${STYLES[w.feat][0]}` : `Feat: ${GF[w.feat].n} (${ABN[w.featAb]} +1)`);
+    if (L.steps.includes('style')) lines.push(w.styleLater ? 'Additional Fighting Style: decide later' : `Additional Fighting Style: ${STYLES[w.style][0]}`);
+    if (L.steps.includes('mastery')) lines.push(w.mastery ? `Weapon Mastery: ${WPN[w.mastery].n}` : 'Weapon Mastery slot left open');
+    if (L.steps.includes('boon')) lines.push(`Epic Boon: ${BOONS[w.boon][0]} (${ABN[w.boonAb]} +1)`);
+    FEATURES.filter(f => f[0] === lvl && !['Epic Boon', 'Additional Fighting Style'].includes(f[1])).forEach(f => lines.push(`${f[1]} (automatic)`));
+    h += `<p>Ready to make Kazimír level ${lvl}:</p><ul>${lines.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="small muted">You can undo this from the Sheet.</p>`;
+  }
+  const valid = wizValid(L);
+  h += `<div class="grid2">${L.i > 0 ? '<button class="btn full" data-act="wBack">Back</button>' : '<span></span>'}${step === 'confirm' ? '<button class="btn pri full" data-act="wApply">Level up</button>' : `<button class="btn pri full" data-act="wNext" ${valid ? '' : 'disabled'}>Next</button>`}</div>`;
+  return { title: `Level up to ${lvl}`, html: h };
+}
+function applyLevel(L) {
+  const c = S.c, w = L.w, lvl = L.L;
+  const before = D().hpMax;
+  c.history.push(clone({ level: c.level, abilities: c.abilities, hpRolls: c.hpRolls, feats: c.feats, styles: c.styles, masteries: c.masteries, boon: c.boon || null, saveProf: c.saveProf, skillProf: c.skillProf, expertise: c.expertise, pendingStyles: c.pendingStyles || 0, extraMastery: c.extraMastery || 0 }));
+  if (c.history.length > 20) c.history.shift();
+  c.level = lvl;
+  c.hpRolls.push(w.hpMode === 'avg' ? 6 : parseInt(w.hpRoll, 10));
+  if (L.steps.includes('asi')) {
+    if (w.asiMode === 'asi') {
+      if (w.asiPlus2) c.abilities[w.asiA] = Math.min(20, c.abilities[w.asiA] + 2);
+      else { c.abilities[w.asiA] = Math.min(20, c.abilities[w.asiA] + 1); c.abilities[w.asiB] = Math.min(20, c.abilities[w.asiB] + 1); }
+      c.feats.push({ id: 'asi', src: 'Level ' + lvl, note: w.asiPlus2 ? `${ABN[w.asiA]} +2` : `${ABN[w.asiA]} +1, ${ABN[w.asiB]} +1` });
+    } else if (STYLES[w.feat]) {
+      c.styles.push(w.feat);
+    } else {
+      c.abilities[w.featAb] = Math.min(20, c.abilities[w.featAb] + 1);
+      const entry = { id: w.feat, src: 'Level ' + lvl, note: `${ABN[w.featAb]} +1` };
+      if (w.feat === 'resilient' && !c.saveProf.includes(w.featAb)) c.saveProf.push(w.featAb);
+      if (w.feat === 'skillExpert') { if (!c.skillProf.includes(w.featSkill)) c.skillProf.push(w.featSkill); if (!c.expertise.includes(w.featExp)) c.expertise.push(w.featExp); entry.note += `, ${SKN[w.featSkill][1]}, Expertise ${SKN[w.featExp][1]}`; }
+      if (SKILL_FEATS[w.feat]) { const k = w.featSkill; if (c.skillProf.includes(k)) { if (!c.expertise.includes(k)) c.expertise.push(k); entry.note += `, Expertise ${SKN[k][1]}`; } else { c.skillProf.push(k); entry.note += `, ${SKN[k][1]}`; } }
+      if (w.feat === 'feyTouched' || w.feat === 'shadowTouched') entry.choice = w.featSpell.trim();
+      if (w.feat === 'weaponMaster') c.extraMastery = (c.extraMastery || 0) + 1;
+      c.feats.push(entry);
+    }
+  }
+  if (L.steps.includes('style')) { if (w.styleLater || !w.style) c.pendingStyles = (c.pendingStyles || 0) + 1; else c.styles.push(w.style); }
+  if (L.steps.includes('mastery') && w.mastery) c.masteries.push(w.mastery);
+  if (L.steps.includes('boon')) { c.boon = { id: w.boon, ab: w.boonAb }; c.abilities[w.boonAb] = Math.min(30, c.abilities[w.boonAb] + 1); }
+  const after = D().hpMax;
+  c.hp = Math.max(0, c.hp + (after - before));
+}
+
+/* ---------------- Actions ---------------- */
+function toast(msg) {
+  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; t.setAttribute('role', 'status');
+  document.body.appendChild(t); setTimeout(() => t.remove(), 2400);
+}
+function applyDamage(n, crit) {
+  const c = S.c, d = D(); let rest = n, msg = '';
+  if (c.temp > 0) { const ab = Math.min(c.temp, rest); c.temp -= ab; rest -= ab; }
+  if (rest <= 0) return msg;
+  if (c.hp <= 0) {
+    if (rest >= d.hpMax) { c.deathF = 3; return 'Massive damage at 0 HP: Kazimír dies.'; }
+    c.deathF = Math.min(3, c.deathF + (crit ? 2 : 1));
+    if (c.deathS >= 3) c.deathS = 0;
+    return c.deathF >= 3 ? 'Three death save failures: Kazimír dies.' : `Damage at 0 HP: ${crit ? 'two failed death saves' : 'one failed death save'}.`;
+  }
+  const over = rest - c.hp;
+  c.hp = Math.max(0, c.hp - rest);
+  if (c.hp === 0) {
+    c.deathS = 0; c.deathF = 0;
+    if (!c.conditions.includes('unconscious')) c.conditions.push('unconscious');
+    if (over >= d.hpMax) { c.deathF = 3; return 'Massive damage: the leftover damage equals his HP maximum. Kazimír dies outright.'; }
+    msg = 'Kazimír drops to 0 HP and falls Unconscious.';
+  }
+  return msg;
+}
+function applyHeal(n) {
+  const c = S.c, d = D();
+  if (c.hp === 0 && n > 0) { c.deathS = 0; c.deathF = 0; c.conditions = c.conditions.filter(x => x !== 'unconscious'); }
+  c.hp = Math.min(d.hpMax, c.hp + n);
+}
+const ACTIONS = {
+  close: () => closeLayer(),
+  ovClose: (el, ev) => { if (ev.target === el) closeLayer(); },
+  roll: el => openRoll(el.dataset.k),
+  xp: el => { const k = el.dataset.key; if (S.open.has(k)) S.open.delete(k); else S.open.add(k); render(); },
+  hp: el => openLayer({ type: 'hp', mode: el.dataset.mode }),
+  hpApply: () => {
+    const L = S.layer, n = parseInt(($('#hpAmt') || {}).value, 10);
+    if (!(n >= 0)) return;
+    const c = S.c;
+    if (L.mode === 'dmg') { const msg = applyDamage(n, !!L.crit); closeLayer(); commit(); if (msg) toast(msg); return; }
+    if (L.mode === 'heal') applyHeal(n);
+    if (L.mode === 'temp') { if (n > c.temp) c.temp = n; else { toast(`He keeps his ${c.temp} temp HP: they don't stack.`); closeLayer(); return; } }
+    closeLayer(); commit();
+  },
+  hpCrit: () => { S.layer.crit = !S.layer.crit; renderLayer(); },
+  undoLast: () => { const snap = S.undo.pop(); if (!snap) return; S.c = upgrade(snap); S.prev = null; closeLayer(); commit({ noUndo: true }); toast('Undone.'); },
+  turn: el => { const c = S.c, k = el.dataset.k; c.turn = Object.assign({}, c.turn); c.turn[k] = !c.turn[k]; commit(); },
+  newTurn: () => { S.c.turn = {}; commit(); toast('New turn.'); },
+  coinMove: el => {
+    const c = S.c, k = S.coinType, amt = parseInt(S.coinAmt, 10), dir = +el.dataset.d;
+    if (!(amt > 0)) { toast('Type an amount first.'); return; }
+    if (dir < 0 && c.coins[k] < amt) { toast(`Not enough: he has ${c.coins[k]} ${k.toUpperCase()}.`); return; }
+    c.coins[k] += dir * amt; S.coinAmt = ''; commit(); toast(`${dir > 0 ? 'Gained' : 'Spent'} ${amt} ${k.toUpperCase()}.`);
+  },
+  importDo: () => { const data = S.layer.data; S.c = upgrade(clone(data)); fixHp(); S.conn = S.docRef ? 'cloud' : 'local'; closeLayer(); commit(); toast(`Restored Kazimír at level ${S.c.level}.`); },
+  use: el => { const u = el.dataset.u, i = +el.dataset.i, c = S.c; c.uses[u] = i < c.uses[u] ? i : i + 1; commit(); },
+  hd: el => { const i = +el.dataset.i, c = S.c; c.hdSpent = i < c.hdSpent ? i : i + 1; commit(); },
+  heroic: () => { S.c.heroic = !S.c.heroic; commit(); },
+  dsS: el => { const i = +el.dataset.i, c = S.c; c.deathS = i < c.deathS ? i : i + 1; commit(); },
+  dsF: el => { const i = +el.dataset.i, c = S.c; c.deathF = i < c.deathF ? i : i + 1; commit(); },
+  cond: el => { const c = S.c, id = el.dataset.id; c.conditions = c.conditions.includes(id) ? c.conditions.filter(x => x !== id) : c.conditions.concat(id); commit(); },
+  condToggle: () => { S.showConds = !S.showConds; render(); },
+  exh: el => { const c = S.c; c.exhaustion = Math.max(0, Math.min(6, c.exhaustion + +el.dataset.d)); if (c.exhaustion === 6) c.hp = 0; commit(); if (c.exhaustion === 6) toast('Exhaustion 6: Kazimír dies. Tap Undo if that was a mistake.'); },
+  shortRest: () => openLayer({ type: 'short', n: 0 }),
+  srN: el => { const L = S.layer, d = D(), left = d.L - S.c.hdSpent; L.n = Math.max(0, Math.min(left, (L.n || 0) + +el.dataset.d)); renderLayer(); },
+  srDo: () => {
+    const L = S.layer, c = S.c, d = D();
+    const n = L.n || 0, r = parseInt(L.roll, 10);
+    if (n > 0 && !(r >= n && r <= 10 * n)) return;
+    if (n > 0) { applyHeal(Math.max(n, r + n * d.m.con)); c.hdSpent += n; }
+    c.uses.sw = Math.max(0, c.uses.sw - 1); c.uses.surge = 0; c.turn = {};
+    closeLayer(); commit(); toast('Short Rest done. One Second Wind use' + (d.surge ? ' and Action Surge' : '') + ' back.');
+  },
+  longRest: () => openLayer({ type: 'long' }),
+  lrDo: () => {
+    const c = S.c, d = D();
+    if (d.dead) { toast('Kazimír is dead. Tap Undo if that was a mistake.'); closeLayer(); return; }
+    c.hp = d.hpMax; c.temp = 0; c.hdSpent = 0; c.deathS = 0; c.deathF = 0; c.heroic = true; c.turn = {};
+    c.conditions = c.conditions.filter(x => x !== 'unconscious');
+    Object.keys(c.uses).forEach(k => { c.uses[k] = 0; });
+    c.exhaustion = Math.max(0, c.exhaustion - 1);
+    closeLayer(); commit(); toast('Long Rest done. Fully restored.');
+  },
+  rollMode: el => { S.roll.mode = el.dataset.m; rr(); },
+  rollPick: el => { resetRoll(S.roll, el.dataset.k); rr(); },
+  rollBless: () => { const L = S.roll; L.bless = !L.bless; rr(); },
+  rollOpt: el => { const o = S.roll.opts, k = el.dataset.o; o[k] = !o[k]; S.roll.vals = {}; S.roll.vals2 = {}; rr(); },
+  savageToggle: () => { const L = S.roll, c = S.c; L.savage = !L.savage; if (L.savage) { c.turn = Object.assign({}, c.turn, { savage: true }); commit(); } else rr(); },
+  toDamage: el => {
+    const L = S.roll, entry = rollCatalog(D()).find(x => x.k === L.k); if (!entry) return;
+    const crit = el.dataset.crit === '1', cleave = !!entry.cleave;
+    const k = entry.k === 'atk:unarmed' ? 'dmg:unarmed' : 'dmg:' + entry.weapon;
+    resetRoll(L, k); L.opts = { twoHand: true, crit, cleave }; rr(); window.scrollTo(0, 0);
+  },
+  toCleave: () => {
+    const L = S.roll, c = S.c, cur = L.k.split(':')[1];
+    c.turn = Object.assign({}, c.turn, { cleave: true });
+    resetRoll(L, 'cleave:' + cur); commit(); window.scrollTo(0, 0);
+  },
+  heroicReroll: () => { const L = S.roll; S.c.heroic = false; L.d1 = ''; L.d2 = ''; L.vals = {}; L.vals2 = {}; L.rerolled = true; commit(); },
+  tmOn: () => { S.roll.tm = true; rr(); },
+  tmSpend: () => { const c = S.c; c.uses.sw = Math.min(D().sw, c.uses.sw + 1); S.roll.tmDone = true; commit(); toast('Tactical Mind: one Second Wind use spent.'); },
+  tmKeep: () => { S.roll.tm = false; S.roll.tmV = ''; rr(); toast('Still failed: the Second Wind use is not spent.'); },
+  indomOn: () => { const c = S.c, d = D(), L = S.roll; c.uses.indom = Math.min(d.indom, c.uses.indom + 1); L.indomB = d.L; L.d1 = ''; L.d2 = ''; commit(); },
+  deathApply: el => {
+    const r = +el.dataset.r, t = +el.dataset.t, c = S.c;
+    if (r === 20) { c.hp = 1; c.deathS = 0; c.deathF = 0; c.conditions = c.conditions.filter(x => x !== 'unconscious'); toast('Kazimír is back up with 1 HP!'); }
+    else if (r === 1) c.deathF = Math.min(3, c.deathF + 2);
+    else if (t >= 10) c.deathS = Math.min(3, c.deathS + 1);
+    else c.deathF = Math.min(3, c.deathF + 1);
+    if (c.deathS >= 3) toast('Three successes: Kazimír is stable.');
+    if (c.deathF >= 3) toast('Three failures: Kazimír has died.');
+    commit(); goTab('play');
+  },
+  swHeal: el => { const c = S.c, d = D(); if (c.uses.sw >= d.sw) return; c.uses.sw += 1; c.turn = Object.assign({}, c.turn, { bonus: true }); applyHeal(+el.dataset.v); resetRoll(S.roll, S.roll.k); commit(); toast(`Second Wind: healed ${el.dataset.v} HP.`); },
+  item: el => openLayer({ type: 'item', id: el.dataset.id || '' }),
+  itemSave: () => {
+    const L = S.layer, f = L.form, c = S.c;
+    const qty = Math.max(0, parseInt(f.qty, 10) || 0);
+    if (!f.name.trim()) return;
+    if (L.id) { const it = c.inventory.find(i => i.id === L.id); Object.assign(it, { name: f.name.trim(), qty, note: f.note.trim() }); }
+    else c.inventory.push({ id: uid(), name: f.name.trim(), qty, note: f.note.trim() });
+    closeLayer(); commit();
+  },
+  itemDel: () => { const L = S.layer; if (!L.confirm) { L.confirm = true; renderLayer(); return; } S.c.inventory = S.c.inventory.filter(i => i.id !== L.id); closeLayer(); commit(); },
+  qty: el => { const it = S.c.inventory.find(i => i.id === el.dataset.id); if (!it) return; it.qty = Math.max(0, it.qty + +el.dataset.d); commit(); },
+  note: el => openLayer({ type: 'note', id: el.dataset.id || '' }),
+  noteTag: el => { S.noteTag = el.dataset.t; render(); },
+  noteSave: async () => {
+    const L = S.layer, f = L.form;
+    const body = { title: f.title.trim(), tag: f.tag, body: f.body, updated: Date.now() };
+    const existing = L.id ? allNotes().find(n => n.id === L.id) : null;
+    const saveLocal = () => {
+      const pend = readPending();
+      const own = existing && existing.pending ? pend.find(p => p.id === existing.id) : null;
+      if (own) Object.assign(own, body);
+      else pend.push(Object.assign({ id: 'n' + Date.now().toString(36) + uid(), cloudId: existing ? existing.id : undefined, created: existing ? existing.created || Date.now() : Date.now() }, body));
+      writePending(pend);
+    };
+    if (!S.notesCol || (existing && existing.pending)) { saveLocal(); closeLayer(); render(); toast(S.notesCol ? 'Note saved.' : 'Saved on this device. It syncs when the app is back online.'); syncPending(); return; }
+    L.busy = true; L.err = ''; renderLayer();
+    try {
+      const id = existing ? existing.id : 'n' + Date.now().toString(36) + uid();
+      await S.notesCol.doc(id).set(Object.assign({ created: existing && existing.created || Date.now() }, body));
+      closeLayer(); render(); toast('Note saved.');
+    } catch (e) {
+      if (e && e.code === 'quota_exceeded') { L.busy = false; L.err = 'Storage is full. Delete some old notes and try again.'; renderLayer(); return; }
+      saveLocal(); closeLayer(); render(); toast('Couldn\'t reach the cloud: saved on this device, it will sync later.');
+    }
+  },
+  noteDel: async () => {
+    const L = S.layer;
+    if (!L.confirm) { L.confirm = true; renderLayer(); return; }
+    const n = allNotes().find(x => x.id === L.id);
+    if (n && n.pending) { writePending(readPending().filter(p => p.id !== n.id)); if (n.cloudId && S.notesCol) { try { await S.notesCol.doc(n.cloudId).delete(); } catch (e) {} } closeLayer(); render(); toast('Note deleted.'); return; }
+    if (!S.notesCol) { L.err = 'Deleting a synced note needs the cloud. Try again when online.'; L.confirm = false; renderLayer(); return; }
+    try { await S.notesCol.doc(L.id).delete(); closeLayer(); render(); toast('Note deleted.'); }
+    catch (e) { L.err = 'Couldn\'t delete the note. Try again.'; L.confirm = false; renderLayer(); }
+  },
+  levelUp: () => startWizard(),
+  undoLevel: () => openLayer({ type: 'undo' }),
+  undoDo: () => {
+    const c = S.c, snap = c.history.pop();
+    Object.assign(c, snap);
+    const d = D(); c.hp = Math.min(c.hp, d.hpMax); c.hdSpent = Math.min(c.hdSpent, d.L);
+    c.uses.sw = Math.min(c.uses.sw, d.sw); c.uses.surge = Math.min(c.uses.surge, d.surge); c.uses.indom = Math.min(c.uses.indom, d.indom);
+    closeLayer(); commit(); toast(`Back to level ${c.level}.`);
+  },
+  w: el => {
+    const L = S.layer, k = el.dataset.k; let v = el.dataset.v;
+    if (k === 'asiPlus2') v = v === '1';
+    if (k === 'style') { L.w.styleLater = el.dataset.later === '1'; }
+    L.w[k] = v;
+    if (k === 'asiMode' || k === 'asiPlus2') L.w.asiB = '';
+    renderLayer();
+  },
+  wNext: () => { const L = S.layer; if (!wizValid(L)) return; L.i = Math.min(L.steps.length - 1, L.i + 1); renderLayer(); const n = $('#layer .sheet'); if (n) n.scrollTop = 0; },
+  wBack: () => { const L = S.layer; L.i = Math.max(0, L.i - 1); renderLayer(); const n = $('#layer .sheet'); if (n) n.scrollTop = 0; },
+  wApply: () => { const L = S.layer; applyLevel(L); closeLayer(); commit(); toast(`Kazimír is now level ${S.c.level}!`); },
+  export: async () => {
+    if (!S.dl) return;
+    try { await S.dl.save({ filename: `kazimir-level-${S.c.level}.json`, data: JSON.stringify(S.c, null, 2) }); }
+    catch (e) { if (e && e.code !== 'declined') toast('Couldn\'t save the backup file here.'); }
+  },
+  weapon: el => openLayer({ type: 'weapon', id: el.dataset.id || '' }),
+  weaponSave: () => {
+    const L = S.layer, f = L.form, c = S.c;
+    const name = (f.name || '').trim() || WPN[f.kind].n;
+    const bonus = Math.max(0, Math.min(3, parseInt(f.bonus, 10) || 0));
+    if (L.id) { const w = c.weapons.find(x => x.id === L.id); Object.assign(w, { name, kind: f.kind, bonus }); }
+    else c.weapons.push({ id: uid(), name, kind: f.kind, bonus });
+    closeLayer(); commit();
+  },
+  weaponDel: () => { const L = S.layer; if (!L.confirm) { L.confirm = true; renderLayer(); return; } S.c.weapons = S.c.weapons.filter(w => w.id !== L.id); closeLayer(); commit(); },
+  masteryEdit: () => openLayer({ type: 'mastery' }),
+  masToggle: el => { const L = S.layer, id = el.dataset.id, i = L.sel.indexOf(id); if (i >= 0) L.sel.splice(i, 1); else if (L.sel.length < D().cap) L.sel.push(id); renderLayer(); },
+  masSave: () => { S.c.masteries = S.layer.sel.slice(); closeLayer(); commit(); toast('Weapon masteries saved.'); },
+  styleEdit: () => openLayer({ type: 'style' }),
+  styPick: el => { S.layer.pick = el.dataset.id; renderLayer(); },
+  stySave: () => { const c = S.c, p = S.layer.pick; if (!p) return; c.styles.push(p); c.pendingStyles = Math.max(0, (c.pendingStyles || 0) - 1); closeLayer(); commit(); toast(`${STYLES[p][0]} taken.`); },
+  shieldToggle: () => { S.c.shield = !S.c.shield; commit(); },
+  ledgerAdd: () => openLayer({ type: 'ledgerAdd' }),
+  ledgerSave: () => {
+    const f = S.layer.form, c = S.c;
+    if (f.kind === '' && !f.name.trim()) { toast('Give the creature a name.'); return; }
+    const existing = f.kind && c.ledger.find(e => e.kind === f.kind);
+    if (existing) { existing.count += 1; } else c.ledger.push({ id: uid(), kind: f.kind || 'custom', name: f.kind ? '' : f.name.trim(), count: 1, notes: '' });
+    closeLayer(); commit(); toast('A new knot on the cord.');
+  },
+  ledgerEdit: el => openLayer({ type: 'ledgerEdit', id: el.dataset.id }),
+  ledgerNotesSave: () => { const L = S.layer, e = S.c.ledger.find(x => x.id === L.id); if (e) e.notes = L.form.notes.trim(); closeLayer(); commit(); },
+  ledgerDel: () => { const L = S.layer; if (!L.confirm) { L.confirm = true; renderLayer(); return; } S.c.ledger = S.c.ledger.filter(e => e.id !== L.id); closeLayer(); commit(); },
+  knot: el => { const e = S.c.ledger.find(x => x.id === el.dataset.id); if (!e) return; e.count = Math.max(0, e.count + +el.dataset.d); commit(); }
+};
+
+document.addEventListener('click', ev => {
+  const tab = ev.target.closest('[data-tab]');
+  if (tab) { const g = tab.dataset.tab; goTab(groupOf(S.tab) === g ? S.tab : S.lastSub[g]); return; }
+  const sub = ev.target.closest('[data-sub]');
+  if (sub) { goTab(sub.dataset.sub); return; }
+  const el = ev.target.closest('[data-act]');
+  if (!el) return;
+  const act = el.dataset.act;
+  if (el.tagName === 'INPUT' && el.type !== 'checkbox' && el.type !== 'radio') return;
+  if (act === 'ovClose' && ev.target !== el) return;
+  const fn = ACTIONS[act];
+  if (fn) { if (el.tagName !== 'INPUT') ev.preventDefault(); fn(el, ev); }
+});
+document.addEventListener('change', ev => {
+  const el = ev.target;
+  if (el.id === 'rollKind') { resetRoll(S.roll, el.value); rr(); return; }
+  if (el.dataset.coin) { const v = Math.max(0, parseInt(el.value, 10) || 0); S.c.coins[el.dataset.coin] = v; commit(); return; }
+  if (el.id === 'importFile') { importFile(el.files && el.files[0]); el.value = ''; return; }
+  if (el.id === 'coinType') { S.coinType = el.value; return; }
+  if (el.id === 'armorSel') { S.c.armor = el.value; commit(); return; }
+  if (el.dataset.wk && S.layer && S.layer.type === 'level' && el.tagName === 'INPUT') { S.layer.w[el.dataset.wk] = el.value; return; }
+  if (el.dataset.wk && S.layer && S.layer.type === 'level') { S.layer.w[el.dataset.wk] = el.value; if (el.dataset.wk === 'feat') { S.layer.w.featAb = ''; S.layer.w.featSkill = ''; S.layer.w.featExp = ''; } renderLayer(); return; }
+  if (el.id === 'ledKind' && S.layer) { S.layer.form.kind = el.value; renderLayer(); return; }
+  if (el.dataset.f && S.layer && S.layer.form) { S.layer.form[el.dataset.f] = el.value; }
+});
+document.addEventListener('input', ev => {
+  const el = ev.target, L = S.layer;
+  if (el.id === 'noteSearch') { S.noteQuery = el.value; render(); return; }
+  if (el.id === 'coinAmt') { S.coinAmt = el.value; return; }
+  if (S.tab === 'roll' && S.roll && !L) {
+    const R = S.roll;
+    if (el.id === 'd1') R.d1 = el.value; else if (el.id === 'd2') R.d2 = el.value; else if (el.id === 'blessV') R.blessV = el.value; else if (el.id === 'bonusV') R.bonusV = el.value; else if (el.id === 'tmV') R.tmV = el.value;
+    else if (el.dataset.dv) R.vals[el.dataset.dv] = el.value; else if (el.dataset.dv2) R.vals2[el.dataset.dv2] = el.value; else return;
+    rr(); return;
+  }
+  if (!L) return;
+  if (L.type === 'hp' && el.id === 'hpAmt') { L.v = el.value; return; }
+  if (L.type === 'short' && el.id === 'srRoll') { L.roll = el.value; renderLayer(); return; }
+  if (L.type === 'level' && el.dataset.wk) { L.w[el.dataset.wk] = el.value; renderLayer(); return; }
+  if (el.dataset.f && L.form) { L.form[el.dataset.f] = el.value; const btn = $('#layer [data-act="itemSave"], #layer [data-act="noteSave"]'); if (btn) btn.disabled = L.type === 'item' ? !L.form.name.trim() : L.type === 'note' ? !(L.form.title.trim() || L.form.body.trim()) : btn.disabled; }
+});
+document.addEventListener('keydown', ev => {
+  if (ev.key === 'Escape' && S.layer) closeLayer();
+  if (ev.key === 'Enter' && S.layer && S.layer.type === 'hp' && ev.target.id === 'hpAmt') { ev.preventDefault(); ACTIONS.hpApply(); }
+});
+function importFile(file) {
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const data = JSON.parse(r.result);
+      if (!data || typeof data !== 'object' || !data.abilities || !data.level || !Array.isArray(data.weapons)) throw new Error('bad');
+      if (!S.c) { S.c = upgrade(clone(data)); fixHp(); S.conn = S.docRef ? 'cloud' : 'local'; commit(); toast(`Restored Kazimír at level ${S.c.level}.`); return; }
+      openLayer({ type: 'importConfirm', data });
+    } catch (e) { openLayer({ type: 'msg', title: 'Couldn\'t restore', text: 'That file isn\'t a Kazimír backup. Pick a .json file saved from this app.' }); }
+  };
+  r.readAsText(file);
+}
+window.addEventListener('online', () => { if (S.dirty) flush(); syncPending(); });
+window.addEventListener('pagehide', () => { if (S.dirty) flush(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && S.dirty) flush(); });
+boot();
+
+})();
+</script>

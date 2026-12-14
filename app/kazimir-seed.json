@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "name": "Kazimír",
+  "level": 3,
+  "abilities": { "str": 17, "dex": 10, "con": 15, "int": 13, "wis": 13, "cha": 6 },
+  "hpRolls": [10, 7, 10],
+  "hp": 39, "temp": 0, "hdSpent": 0, "deathS": 0, "deathF": 0,
+  "uses": { "sw": 0, "surge": 0, "indom": 0, "luck": 0 },
+  "heroic": true, "conditions": [], "exhaustion": 0, "turn": {},
+  "armor": "chainMail", "shield": false,
+  "weapons": [
+    { "id": "axe", "name": "Executioner's axe", "kind": "greataxe", "bonus": 0 },
+    { "id": "jav", "name": "Chained javelin", "kind": "javelin", "bonus": 0, "chained": true }
+  ],
+  "masteries": ["greataxe", "javelin"],
+  "styles": ["gwf"],
+  "pendingStyles": 0,
+  "extraMastery": 0,
+  "feats": [
+    { "id": "savageAttacker", "src": "Soldier background" },
+    { "id": "tough", "src": "Human (Versatile)" }
+  ],
+  "boon": null,
+  "saveProf": ["str", "con"],
+  "skillProf": ["athletics", "intimidation", "perception", "survival", "religion"],
+  "expertise": [],
+  "languages": ["Common", "Goblin", "Orc"],
+  "inventory": [
+    { "id": "i01", "name": "Executioner's axe", "qty": 1, "note": "Greataxe, single-edged headsman's blade" },
+    { "id": "i02", "name": "Chained javelin", "qty": 1, "note": "Javelin on 30 ft of scaffold chain" },
+    { "id": "i03", "name": "Chain Mail", "qty": 1, "note": "AC 16, Disadvantage on Stealth" },
+    { "id": "i04", "name": "Backpack", "qty": 1, "note": "" },
+    { "id": "i05", "name": "Bedroll", "qty": 1, "note": "" },
+    { "id": "i06", "name": "Oil (flask)", "qty": 2, "note": "" },
+    { "id": "i07", "name": "Rations (days)", "qty": 10, "note": "" },
+    { "id": "i08", "name": "Rope, 50 ft", "qty": 1, "note": "" },
+    { "id": "i09", "name": "Tinderbox", "qty": 1, "note": "" },
+    { "id": "i10", "name": "Torches", "qty": 20, "note": "1 hour each" },
+    { "id": "i11", "name": "Waterskin", "qty": 1, "note": "" },
+    { "id": "i12", "name": "Holy Water (flask)", "qty": 2, "note": "2d8 Radiant to Fiends and Undead" },
+    { "id": "i13", "name": "Healer's Kit", "qty": 10, "note": "Uses left; stabilize without a check" },
+    { "id": "i14", "name": "Mirror", "qty": 1, "note": "The vampire test" },
+    { "id": "i15", "name": "Crowbar", "qty": 1, "note": "" },
+    { "id": "i16", "name": "Dice set", "qty": 1, "note": "Gaming set" },
+    { "id": "i17", "name": "Traveler's Clothes", "qty": 1, "note": "" },
+    { "id": "i18", "name": "Knotted cord", "qty": 1, "note": "Trinket: one knot per kill" }
+  ],
+  "coins": { "cp": 0, "sp": 3, "ep": 0, "gp": 10, "pp": 0 },
+  "ledger": [],
+  "history": [],
+  "updated": 0,
+  "client": "seed"
+}
