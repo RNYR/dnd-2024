@@ -1,4 +1,4 @@
-# New character: Fighter (Champion), D&D 2024
+# Kazimír "Kat" Vlkoš: Fighter (Champion), D&D 2024
 
 > Campaign: **Curse of Strahd (Barovia)**, replacing Cletus (backed up in `backups/cletus-2026-12-10/`).
 >
@@ -37,6 +37,8 @@
     - About 10 GP left over
 
 ## Flavor so far
+- **Name: Kazimír "Kat" Vlkoš.** Kazimír: old Slavic, "destroyer of peace". Vlkoš: "wolf-man".
+  Kat: Czech for "the Headsman", what the villagers call him after his executioner's axe.
 - **Origin:** an outsider, pulled into Barovia by the Mists while hunting.
 - **His quarry:** *something nameless*: he never saw it clearly, only what it left behind. Its true nature is a
   mystery for the DM to decide.
