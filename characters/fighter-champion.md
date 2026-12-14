@@ -28,9 +28,10 @@
 13. **Armor: Chain Mail**, AC 16 (heavy; Strength 13 needed; Disadvantage on Stealth). Plate (AC 18) is a loot goal.
 14. **Equipment** (Fighter 155 GP + Soldier 50 GP option, 205 GP spent on a monster hunter's kit):
     - Chain Mail (75 GP), executioner's greataxe (Greataxe, 30 GP)
-    - **Chained javelin** (homebrew, needs DM approval): a single javelin riveted to 30 ft of chain.
-      Normal javelin stats (1d6 Piercing + STR, Slow mastery), range limited to 30 ft; pulling it back uses his
-      free object interaction. Javelin 5 SP + three 10-ft chains 15 GP, about 30 lb.
+    - **Chained javelin** (homebrew, **approved by the DM**): a single javelin on 30 ft of chain.
+      Ruling: works like a javelin with a shorter range of 30 ft (1d6 Piercing + STR, Slow mastery). After a throw he
+      can either pull it back to retrieve it, or pull on an enemy it hit to drag them closer for an attack. It works
+      like a javelin tied to hemp rope, except the chain can't easily be broken. Javelin 5 SP + three 10-ft chains 15 GP.
     - Explorer's Pack (backpack, bedroll, rations, rope, tinderbox, 10 torches, waterskin, oil) + 10 more torches
     - 2 flasks of Holy Water, Healer's Kit, Steel Mirror (vampire test), Crowbar
     - Dice set (Soldier gaming set), Traveler's Clothes
@@ -50,6 +51,7 @@
   shoulders, arms, traps and legs are wiry and dense with muscle. Silver hair to the shoulders, swept back. Stubble,
   with the mustache and goatee kept longer. A scar across the bridge of his nose. The chain of his javelin is coiled
   and hooked to his belt. His gruff manner, worn in by years of the trade, cancels out the good looks.
+- **Eyes:** dark brown. Warm eyes in a hard face, the one place his kindness shows.
 - **Personality:** a man of few words. Grunts, short answers, long silences; when he speaks, it matters.
 - **Bond:** he quietly protects the helpless, and he looks after the young hunters around him (the party). Not to
   make them like him, but to keep them alive, because in this trade life expectancy is short.
